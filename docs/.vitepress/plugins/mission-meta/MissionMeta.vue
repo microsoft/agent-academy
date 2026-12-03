@@ -73,6 +73,7 @@ const HARNESS_LABELS: Record<string, string> = {
   "standard": "Standard",
   "copilot-chat": "Copilot Chat",
   "github-copilot": "GitHub Copilot",
+  "microsoft-copilot": "Microsoft Copilot",
 };
 
 const { frontmatter } = useData();
@@ -298,6 +299,12 @@ const hasAnything = computed(() => codename.value || difficulty.value || timeMin
   border-color: var(--vp-c-divider);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
+}
+
+.meta-pill--microsoft-copilot {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
 
 .meta-pill--copilot-chat {

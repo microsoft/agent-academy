@@ -3,7 +3,7 @@ tags:
   - mcp
 difficulty: 2
 time: 30
-harness: github-copilot
+harness: microsoft-copilot
 description: >-
   Connect a hosted MCP server to Microsoft Copilot Studio, use its tools,
   and explore interactive MCP Apps with the Zava Insurance sample.
@@ -11,7 +11,7 @@ badge: ../assets/undercover-ui.png
 products: [copilot-studio]
 industries:
   - financial-services
-created-date: 2026-02-20
+created-date: 2026-12-03
 last-edited-date: 2026-12-03
 ---
 # 🤖 Explore MCP Apps in Copilot Studio {#microsoft-copilot-studio-mcp}
@@ -26,7 +26,7 @@ Welcome, agent. Your mission, should you choose to accept it, is **Operation Und
 You'll use a hosted sample server, so you can focus on the agent experience without deploying infrastructure. The same server supplies ordinary data tools and tools that display an app.
 
 > [!IMPORTANT] This mission uses the Microsoft Copilot harness
-> Create your agent in the **Microsoft Copilot harness experience** in Copilot Studio. This site uses the earlier **GitHub Copilot** label for this harness in mission metadata. See the [current harness overview](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview) for the latest terminology.
+> Create your agent in the **Microsoft Copilot harness experience** in Copilot Studio. See the [current harness overview](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview) for details.
 
 ## 🎯 Mission objectives {#mission-objectives}
 
@@ -282,8 +282,5 @@ Once your submission is reviewed, you will receive an email from Global AI Commu
 - [Operative Mission 10: Integrate with MCP Servers](../../operative/10-mcp/index.md)
 - [Microsoft Learn MCP Server](../ms-learn-mcp/index.md)
 - [Secure an MCP Server with OAuth 2.0](../mcp-oauth/index.md)
-
-> [!NOTE] Sample implementation versus this lab
-> The Zava sample README describes a Microsoft 365 declarative agent and its development setup. This mission reuses the hosted MCP server in Copilot Studio; it doesn't require Agents Toolkit provisioning.
 
 <analytics-tag section="special-ops" mission="mcs-mcp" />
