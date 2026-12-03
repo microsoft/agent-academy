@@ -289,7 +289,7 @@ export default defineConfig({
                 text: "MCS + Docusign MCP",
                 link: "/special-ops/docusign-mcp/",
               },
-              { text: "MCS ❤️ MCP", link: "/special-ops/mcs-mcp/" },
+              { text: "MCP Apps in Copilot Studio", link: "/special-ops/mcs-mcp/" },
               {
                 text: "Microsoft Learn Docs MCP",
                 link: "/special-ops/ms-learn-mcp/",

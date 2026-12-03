@@ -3,7 +3,7 @@ tags:
   - mcp
 difficulty: 2
 time: 30
-harness: [copilot-studio]
+harness: github-copilot
 description: >-
   Connect a hosted MCP server to Microsoft Copilot Studio, use its tools,
   and explore interactive MCP Apps with the Zava Insurance sample.
@@ -14,19 +14,19 @@ industries:
 created-date: 2026-02-20
 last-edited-date: 2026-12-03
 ---
-# 🤖 Microsoft Copilot Studio ❤️ MCP {#microsoft-copilot-studio-mcp}
+# 🤖 Explore MCP Apps in Copilot Studio {#microsoft-copilot-studio-mcp}
 
 <mission-meta />
 
 <!-- markdownlint-disable-next-line MD033 -->
 <p align="center"><img src="../assets/undercover-ui.png" alt="Undercover UI badge" width="220" /></p>
 
-Welcome, agent. Your mission, should you choose to accept it, is to connect **Microsoft Copilot Studio** to the **Zava Insurance MCP server**. First, use MCP tools to retrieve claim information. Then explore **MCP Apps (preview in Copilot Studio)** to work with interactive views inside the conversation.
+Welcome, agent. Your mission, should you choose to accept it, is **Operation Undercover UI**: connect **Microsoft Copilot Studio** to the **Zava Insurance MCP server**. First, use MCP tools to retrieve claim information. Then explore **MCP Apps (preview in Copilot Studio)** to work with interactive views inside the conversation.
 
 You'll use a hosted sample server, so you can focus on the agent experience without deploying infrastructure. The same server supplies ordinary data tools and tools that display an app.
 
 > [!IMPORTANT] This mission uses the Microsoft Copilot harness
-> Create your agent in the **Microsoft Copilot harness experience** in Copilot Studio.
+> Create your agent in the **Microsoft Copilot harness experience** in Copilot Studio. This site uses the earlier **GitHub Copilot** label for this harness in mission metadata. See the [current harness overview](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview) for the latest terminology.
 
 ## 🎯 Mission objectives {#mission-objectives}
 
@@ -49,7 +49,7 @@ You don't need a local copy of the server or your own Azure subscription for thi
 > [!WARNING] Shared demo data
 > Use only synthetic sample data. Don't enter customer information, credentials, or confidential content. The sample includes write tools, but this mission uses read-only exercises. Don't approve claims, create inspections, or change records on the shared server.
 
-<!-- -->
+<!-- Separate adjacent callouts. -->
 
 > [!IMPORTANT] Microsoft Copilot harness billing
 > This mission uses the **Microsoft Copilot harness in Microsoft Copilot Studio**, which uses usage-based billing. Building, testing in Preview, evaluating, and using the agent might consume **Copilot Credits**. Review the [Copilot Credits billing overview](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview) before you begin.
@@ -88,12 +88,11 @@ Start with a data tool. Establish that the connection and tool invocation work b
 ### Lab 1.1: Create the Zava agent {#lab-11-create-the-zava-agent}
 
 1. Open [Copilot Studio](https://copilotstudio.microsoft.com/) and select the environment for this mission.
-1. Select **Agent** 1️⃣ to open the agent creation experience, then select **New agent** 2️⃣.
+1. Select **Agents** 1️⃣ to open the agent creation experience, then select **New agent** 2️⃣.
 
-    ![Screenshot of Copilot Studio showing the Agent and New agent options.](./assets/zava-mcp-apps/1-create-agent.png)
+    ![Screenshot of Copilot Studio showing the Agents and New agent options.](./assets/zava-mcp-apps/1-create-agent.png)
 
 1. Name the agent `Zava Insurance Assistant` 1️⃣.
-
 1. Add the following agent instructions 2️⃣:
 
     ```text
@@ -107,6 +106,9 @@ Start with a data tool. Establish that the connection and tool invocation work b
     purchase orders, and do not create records.
     If information is unavailable, explain the issue instead of inventing it.
     ```
+
+    > [!NOTE]
+    > Instructions guide tool selection; they aren't an authorization boundary. Where supported, expose only the read-only tools needed for these exercises.
 
 1. Select the **Save** button 3️⃣ (the floppy disk icon) at the top of the page to save the agent.
 
@@ -125,10 +127,10 @@ Start with a data tool. Establish that the connection and tool invocation work b
 
     ![Screenshot of the MCP server setup dialog with the Zava Insurance MCP server details.](./assets/zava-mcp-apps/3-mcp-add.png)
 
+    > [!NOTE]
     > This sample server uses anonymous authentication. If you use a different server, choose the authentication method it requires.
 
 1. In the same dialog, select **Create new connection**, then select **Create** to complete the connection setup.
-
 1. Select **Add** in the dialog to add the connected MCP server to your agent.
 
     ![Screenshot of the Zava Insurance MCP connection setup and the Add button.](./assets/zava-mcp-apps/4-connection.png)
@@ -182,7 +184,7 @@ The server associates a tool with a UI resource through `_meta.ui.resourceUri`. 
 Adding an MCP server doesn't automatically turn every tool into an app. The server must supply a UI resource, and the host must support the capabilities that app uses.
 
 > [!INFO] Security and host support
-> The host renders app content in a sandboxed iframe with content security policy restrictions. Apps don't receive direct access to host credentials. Connection and runtime checks still apply to tool calls. See the [supported capabilities and security guidance](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps).
+> The host renders app content in an isolated iframe with content security policy restrictions. Apps don't receive direct access to host credentials. Connection and runtime checks still apply to tool calls. See the [supported capabilities and security guidance](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps).
 
 ## 🧪 Lab 2: Explore MCP Apps (preview) {#lab-2-explore-mcp-apps}
 
@@ -201,7 +203,6 @@ Use the same server and agent to move from a text response to an interactive exp
     ![Screenshot of the interactive Zava Insurance claims dashboard rendered in preview chat.](./assets/zava-mcp-apps/8-dashboard.png)
 
 1. Apply a dashboard filter 1️⃣ (type `Kimberly` in the search text box) and confirm that the displayed claims change without updating any records.
-
 1. Open the app in full-screen mode 2️⃣ to explore the dashboard in the side pane.
 1. Save the agent again by selecting the save icon at the top of the page before publishing.
 
@@ -233,7 +234,6 @@ Use the same server and agent to move from a text response to an interactive exp
 
     ![Screenshot of the prompt to add the Zava Insurance Assistant to Microsoft 365 Copilot.](./assets/zava-mcp-apps/12-add-agent.png)
 
-
 1. In the agent's immersive chat experience, send the following prompt:
 
     ```text
@@ -263,7 +263,7 @@ You've connected an MCP server, tested its tools, and published an agent with an
 <!-- markdownlint-disable-next-line MD033 -->
 <p align="center"><img src="../assets/undercover-ui.png" alt="Undercover UI badge" width="220" /></p>
 
-After completing the mission, submit the badge request form and answer all required questions:
+After completing **Operation Undercover UI**, submit the badge request form and answer all required questions to earn your **Undercover UI** badge:
 
 [https://aka.ms/agent-academy-special-ops/mcsmcp/form](https://aka.ms/agent-academy-special-ops/mcsmcp/form)
 
