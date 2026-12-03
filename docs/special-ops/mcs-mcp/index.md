@@ -86,11 +86,12 @@ Start with a data tool. Establish that the connection and tool invocation work b
 ### Lab 1.1: Create the Zava agent {#lab-11-create-the-zava-agent}
 
 1. Open [Copilot Studio](https://copilotstudio.microsoft.com/) and select the environment for this mission.
-1. Select **Agent** to open the agent creation experience, then select **New agent**. Name the agent `Zava Insurance Assistant`.
+1. Select **Agent** 1️⃣ to open the agent creation experience, then select **New agent** 2️⃣. 
+![image](./assets/zava-mcp-apps/1-create-agent.png)
 
-    <!-- TODO: Add screenshot of the agent creation experience with the Zava Insurance Assistant name. -->
+1. Name the agent `Zava Insurance Assistant`1️⃣.
 
-1. Add the following agent instructions:
+1. Add the following agent instructions 2️⃣:
 
     ```text
     Help users explore Zava Insurance sample claims and contractors.
@@ -107,9 +108,10 @@ Start with a data tool. Establish that the connection and tool invocation work b
     > [!NOTE]
     > Instructions guide tool selection; they aren't an authorization boundary. Where supported, expose only the read-only tools needed for the exercises.
 
-1. Select the **Save** button (the floppy disk icon) at the top of the page to save the agent.
+1. Select the **Save** button 3️⃣ (the floppy disk icon) at the top of the page to save the agent.
 
-    <!-- TODO: Add screenshot of the Zava agent with its saved instructions. -->
+![image](./assets/zava-mcp-apps/2-save.png)
+
 
 ### Lab 1.2: Connect the hosted MCP server {#lab-12-connect-the-hosted-mcp-server}
 
@@ -122,20 +124,20 @@ Start with a data tool. Establish that the connection and tool invocation work b
     | Description | `Read sample insurance claims and explore interactive claims and contractor views.` |
     | Server URL | `https://zava-insurance-mcp.azurewebsites.net/mcp` |
 
-    <!-- TODO: Add screenshot of the MCP server name, description, and URL fields. -->
+![image](./assets/zava-mcp-apps/3-mcp-add.png)
+
 
     > This sample server uses anonymous authentication. If you use a different server, choose the authentication method it requires.
 
 1. In the same dialog, select **Create new connection**, then select **Create** to complete the connection setup.
 
-    <!-- TODO: Add screenshot of the anonymous authentication and completed connection setup. -->
-
 1. Select **Add** in the dialog to add the connected MCP server to your agent.
+![image](./assets/zava-mcp-apps/4-connection.png)
 
 1. In the agent's **Tools** list, select **Zava Insurance MCP** to open its details dialog and review the discovered tools.
 1. Confirm that `get-claim-summary` and `show-claims-dashboard` are available.
 
-    <!-- TODO: Add screenshot of the discovered tools, highlighting get-claim-summary and show-claims-dashboard. -->
+![image](./assets/zava-mcp-apps/5-show-tools.png)
 
 **Checkpoint:** The server is connected and the agent can discover the expected data tool. Seeing a tool in the catalog isn't proof that its execution succeeds.
 
@@ -152,10 +154,11 @@ Start with a data tool. Establish that the connection and tool invocation work b
 1. Complete any required connection consent.
 1. Open the activity trace to confirm that the agent calls `get-claim-summary` with claim ID `1` and returns claim data.
 
-    <!-- TODO: Add screenshot of the text response and get-claim-summary invocation in the activity trace. -->
+![image](./assets/zava-mcp-apps/6-response-text.png)
 
     > [!NOTE]
-    > Shared sample data can change. If claim `1` isn't available, use the dashboard in Lab 2.1 to find an existing sample claim ID, then repeat this prompt with that ID.
+    > The activity trace shows the steps your agent takes to respond in preview chat, including the tools it calls, their inputs and outputs, and how long each step takes (latency). It helps you understand the agent's actions and troubleshoot issues; it isn't a view of the model's private internal thinking.
+![image](./assets/zava-mcp-apps/7-activity-trace.png)
 
 **Checkpoint:** The agent calls `get-claim-summary` and answers from returned data without opening an app. If the tool fails, resolve the connection or input issue before continuing.
 
@@ -187,7 +190,6 @@ Use the same server and agent to move from a text response to an interactive exp
 
 ### Lab 2.1: Open the claims dashboard {#lab-21-open-the-claims-dashboard}
 
-1. Confirm that `show-claims-dashboard` is available to the agent.
 1. Send this sample prompt:
 
     ```text
@@ -196,15 +198,13 @@ Use the same server and agent to move from a text response to an interactive exp
 
 1. Open the activity trace to confirm that the agent calls `show-claims-dashboard`, then inspect the rendered dashboard in the conversation.
 
-    <!-- TODO: Add screenshot of the rendered claims dashboard in Copilot Studio preview chat. -->
+![image](./assets/zava-mcp-apps/8-dashboard.png)
 
-1. Apply a dashboard filter and confirm that the displayed claims change without updating any records.
+1. Apply a dashboard filter 1️⃣ (type `Kimberly` in the search text box) and confirm that the displayed claims change without updating any records.
 
-    <!-- TODO: Add screenshot of a selected dashboard filter and the resulting claims list. -->
-
-1. Open the app in fullscreen mode to explore the dashboard in the side pane.
-
-    <!-- TODO: Add screenshot highlighting the fullscreen control and expanded dashboard. -->
+1. Open the app in fullscreen mode 2️⃣ to explore the dashboard in the side pane.
+1. Save the agent again by selecting the save icon on top before proceeding to publish.
+![image](./assets/zava-mcp-apps/9-fullscreen-filter.png)
 
 **Checkpoint:** The dashboard appears as an interactive app, not just a text description or link. A filter changes the displayed claims without changing claim records.
 
@@ -213,32 +213,39 @@ Use the same server and agent to move from a text response to an interactive exp
 1. Select **Publish** at the top of the agent.
 1. Select **Publish agent** and wait for publishing to complete.
 
-    <!-- TODO: Add screenshot of the Publish agent dialog and successful publishing confirmation. -->
+
+![image](./assets/zava-mcp-apps/10-publish.png)
 
 **Checkpoint:** Publishing completes successfully. Your next step is to open the published agent in Microsoft 365 Copilot.
 
 ### Lab 2.3: Explore the dashboard in Microsoft 365 Copilot {#lab-23-explore-in-copilot}
 
-1. Open **Channels**, then select **Microsoft Copilot and Microsoft Teams**.
-1. Copy the **Copilot share URL**.
+1. Once published, open **Channels** in the side panel, then select **Microsoft Copilot and Microsoft Teams** and select **Add channel**.
 
-    <!-- TODO: Add screenshot of the channel settings with the Copilot share URL highlighted. -->
+![image](./assets/zava-mcp-apps/11-add-channel.png)
+
+1. Open channel **Teams + Microsoft 365** under **Channels** 1️⃣ in the side panel, select **Use and share** 2️⃣
+1. Select **View in Microsoft Copilot** 3️⃣, this opens up the agent in Copilot in a new browser. 
+
+![image](./assets/zava-mcp-apps/12-channel.png)
 
 1. Open the copied URL in your browser and add the agent to Microsoft 365 Copilot.
 
-    <!-- TODO: Add screenshot of the agent page and the control used to add it to Microsoft 365 Copilot. -->
+![image](./assets/zava-mcp-apps/12-add-agent.png)
+
+
+
 
 1. Send this sample prompt:
 
     ```text
     Show the Zava Insurance claims dashboard.
     ```
+![image](./assets/zava-mcp-apps/13-final.png)
 
-    <!-- TODO: Add screenshot of the rendered claims dashboard in Microsoft 365 Copilot. -->
 
 1. Apply the same filter you tested in preview chat and confirm that the dashboard remains interactive.
 
-    <!-- TODO: Add screenshot of the filtered dashboard in Microsoft 365 Copilot. -->
 
 **Checkpoint:** The published agent renders the dashboard in Microsoft 365 Copilot, and its filters work without changing claim records. Use Microsoft 365 Copilot for this exercise, not Teams.
 ## ✅ Mission Accomplished {#mission-accomplished}
