@@ -3,7 +3,7 @@ tags:
   - mcp
 difficulty: 2
 time: 30
-harness: github-copilot
+harness: [copilot-studio]
 description: >-
   Connect a hosted MCP server to Microsoft Copilot Studio, use its tools,
   and explore interactive MCP Apps with the Zava Insurance sample.
@@ -12,7 +12,7 @@ products: [copilot-studio]
 industries:
   - financial-services
 created-date: 2026-02-20
-last-edited-date: 2026-11-27
+last-edited-date: 2026-12-03
 ---
 # 🤖 Microsoft Copilot Studio ❤️ MCP {#microsoft-copilot-studio-mcp}
 
@@ -108,9 +108,6 @@ Start with a data tool. Establish that the connection and tool invocation work b
     If information is unavailable, explain the issue instead of inventing it.
     ```
 
-    > [!NOTE]
-    > Instructions guide tool selection; they aren't an authorization boundary. Where supported, expose only the read-only tools needed for the exercises.
-
 1. Select the **Save** button 3️⃣ (the floppy disk icon) at the top of the page to save the agent.
 
     ![Screenshot of the Zava Insurance Assistant setup showing the agent name, instructions, and Save button.](./assets/zava-mcp-apps/2-save.png)
@@ -136,7 +133,7 @@ Start with a data tool. Establish that the connection and tool invocation work b
 
     ![Screenshot of the Zava Insurance MCP connection setup and the Add button.](./assets/zava-mcp-apps/4-connection.png)
 
-1. In the agent's **Tools** list, select **Zava Insurance MCP** to open its details dialog and review the discovered tools.
+1. To confirm everything, in the agent's **Tools** list, select **Zava Insurance MCP** to open its details dialog and review the discovered tools.
 1. Confirm that `get-claim-summary` and `show-claims-dashboard` are available.
 
     ![Screenshot of the Zava Insurance MCP tool list showing the discovered tools.](./assets/zava-mcp-apps/5-show-tools.png)
@@ -172,7 +169,7 @@ An ordinary MCP tool gives the agent a result to reason about. **MCP Apps** let 
 > [!IMPORTANT] Preview support
 > MCP Apps are supported in **Copilot Studio preview chat** and **Microsoft 365 Copilot**, but not Teams or web chat. The [supported experiences and capabilities](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps) can change. Test in preview chat before publishing to Microsoft 365 Copilot.
 
-Return to the service-desk analogy: a tool gives you an answer across the counter; an app adds a shared workspace where you can inspect and filter the information yourself. The app doesn't replace the tool or its connection.
+Think of an insurance claims specialist: an ordinary MCP tool is like asking them for a claim summary and receiving a written response. An MCP App is like having them open a claims dashboard where you can inspect claims and filter the list yourself. The app doesn't replace the tool or its connection; it adds an interactive way to explore the returned information.
 
 The server associates a tool with a UI resource through `_meta.ui.resourceUri`. After the tool runs, the host retrieves that resource and renders its HTML using the MCP Apps MIME type, `text/html;profile=mcp-app`. The app can call tools and read resources through the configured MCP integration.
 
@@ -227,7 +224,7 @@ Use the same server and agent to move from a text response to an interactive exp
 
     ![Screenshot of the Channels panel showing the Microsoft Copilot and Microsoft Teams channel setup.](./assets/zava-mcp-apps/11-add-channel.png)
 
-1. Open the **Teams + Microsoft 365** channel under **Channels** 1️⃣ in the side panel, then select **Use and share** 2️⃣.
+1. To confirm, open the **Teams + Microsoft 365** channel under **Channels** 1️⃣ in the side panel, then select **Use and share** 2️⃣.
 1. Select **View in Microsoft Copilot** 3️⃣ to open the agent in Microsoft 365 Copilot in your browser.
 
     ![Screenshot of the Teams + Microsoft 365 channel showing Use and share and View in Microsoft Copilot.](./assets/zava-mcp-apps/12-channel.png)
@@ -237,7 +234,7 @@ Use the same server and agent to move from a text response to an interactive exp
     ![Screenshot of the prompt to add the Zava Insurance Assistant to Microsoft 365 Copilot.](./assets/zava-mcp-apps/12-add-agent.png)
 
 
-1. Send this sample prompt:
+1. In the agent's immersive chat experience, send the following prompt:
 
     ```text
     Show the Zava Insurance claims dashboard.
