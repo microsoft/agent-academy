@@ -7,7 +7,7 @@ harness: [copilot-studio]
 description: >-
   Connect a hosted MCP server to Microsoft Copilot Studio, use its tools,
   and explore interactive MCP Apps with the Zava Insurance sample.
-badge: ./assets/MCP_Joker_Badge.png
+badge: ../assets/undercover-ui.png
 products: [copilot-studio]
 industries:
   - financial-services
@@ -19,7 +19,7 @@ last-edited-date: 2026-12-03
 <mission-meta />
 
 <!-- markdownlint-disable-next-line MD033 -->
-<p align="center"><img src="./assets/MCP_Joker_Badge.png" alt="MCP Joker Badge" width="220" /></p>
+<p align="center"><img src="../assets/undercover-ui.png" alt="Undercover UI badge" width="220" /></p>
 
 Welcome, agent. Your mission, should you choose to accept it, is to connect **Microsoft Copilot Studio** to the **Zava Insurance MCP server**. First, use MCP tools to retrieve claim information. Then explore **MCP Apps (preview in Copilot Studio)** to work with interactive views inside the conversation.
 
@@ -261,7 +261,7 @@ You've connected an MCP server, tested its tools, and published an agent with an
 ## 🏅 Claim your completion badge {#claim-your-completion-badge}
 
 <!-- markdownlint-disable-next-line MD033 -->
-<p align="center"><img src="./assets/MCP_Joker_Badge.png" alt="MCP Joker Badge" width="220" /></p>
+<p align="center"><img src="../assets/undercover-ui.png" alt="Undercover UI badge" width="220" /></p>
 
 After completing the mission, submit the badge request form and answer all required questions:
 
