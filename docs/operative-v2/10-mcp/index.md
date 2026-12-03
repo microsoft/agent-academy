@@ -17,7 +17,7 @@ products: [copilot-studio, outlook]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-06-30
+last-edited-date: 2026-12-03
 ---
 # 🚨 Mission 10: Integrate with MCP Servers {#mission-10-integrate-with-mcp-servers}
 
@@ -296,7 +296,7 @@ Great work, Operative! **Operation MCP Rendezvous** is now complete. You've succ
 
 ## 📚 Tactical Resources {#tactical-resources}
 
-📖 [Microsoft Copilot Studio ❤️ MCP Lab](https://aka.ms/mcsmcp/lab)
+📖 [Explore MCP Apps in Copilot Studio](https://aka.ms/mcsmcp/lab)
 
 📖 [Model Context Protocol - Getting Started](https://modelcontextprotocol.io/docs/getting-started/intro)
 
