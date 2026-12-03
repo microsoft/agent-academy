@@ -64,7 +64,7 @@ This is the most critical section. Environment issues are the number one reason 
 | Requirement | Notes |
 |-------------|-------|
 | Work or school Microsoft 365 account | Personal @outlook.com, @gmail.com accounts **do not work** |
-| Copilot Studio access and environment permissions | Ask the administrator to confirm author access and appropriate Dataverse roles for the chosen course. The Copilot Studio authors setting controls maker access; it does not upgrade a trial license. |
+| Copilot Studio access and environment permissions | Ask the administrator to confirm author access and appropriate Dataverse roles for the chosen course. The Copilot Studio pay-as-you-go users setting (formerly Copilot Studio authors) controls maker access; it does not upgrade a trial license. |
 | An administrator-approved lab environment with Dataverse | Use a sandbox, an appropriate trial environment, or a properly licensed managed developer environment. Confirm permissions to create/import solutions, agents, connections, and flows. Don't use production hiring data. |
 | Appropriate licenses and credit capacity | Validate authoring, publishing, data-service, and runtime entitlements separately. Use the licensing guidance below rather than assuming a trial covers every lab. |
 | Supported, up-to-date browser | Edge or Chrome is convenient for facilitator support; current Firefox and Safari are also [supported][access]. |
@@ -81,7 +81,7 @@ Managed Environments do **not** categorically block agent flows. They have licen
 | Scenario | What to arrange before the workshop |
 |---|---|
 | Standard-harness authoring and embedded test chat | A Copilot Studio trial can create and test agents, but **a trial license alone cannot publish**. Don't promise a fixed trial duration; verify the offer shown at enrollment. |
-| Publishing and connected-agent labs | Confirm a non-trial publishing entitlement and tenant/environment capacity or billing setup with the administrator. The authors setting alone is not a publishing entitlement. If unavailable, demonstrate publishing and any dependent connected-agent tests from the facilitator's licensed environment. |
+| Publishing and connected-agent labs | Confirm a non-trial publishing entitlement and tenant/environment capacity or billing setup with the administrator. The pay-as-you-go users setting alone is not a publishing entitlement. If unavailable, demonstrate publishing and any dependent connected-agent tests from the facilitator's licensed environment. |
 | Standard-harness embedded test chat | The agent's own test-chat activity is not billed in Copilot Credits. Flows and prompt tools can still consume credits; check their meters separately. |
 | Standard-harness published employee interactions | Eligible authenticated Microsoft 365 Copilot users have included usage, subject to fair use. For agent flows, inclusion requires **When an agent calls the flow** and the eligible user's authenticated interaction. Other triggers and autonomous activity consume credits. |
 | Microsoft Copilot harness (both NextGen courses) | Arrange Microsoft 365 Copilot access and funded Copilot Credits. LLM-powered creation, Preview, testing, evaluations, tools, and runtime execution consume credits. Do not apply the standard-harness employee billing exception to these labs. |
@@ -127,7 +127,7 @@ Arrange approved lab environments with the tenant administrator if possible. Sen
 ```
 
 ::: warning Setup pages may describe older product behavior
-Some linked course setup pages and standard missions still mention the removed New Experience toggle, unmanaged developer environments, or enabling trial publishing through the authors setting. Use the current preflight and Microsoft sources above for those requirements. Keep the actual lab schema and harness consistent; don't ask participants to bypass tenant policy to reproduce an older screenshot.
+Some linked course setup pages and standard missions still mention the removed New Experience toggle, unmanaged developer environments, or enabling trial publishing through the pay-as-you-go users setting. Use the current preflight and Microsoft sources above for those requirements. Keep the actual lab schema and harness consistent; don't ask participants to bypass tenant policy to reproduce an older screenshot.
 :::
 
 ## Recruit workshop formats
@@ -243,7 +243,7 @@ These are the problems that come up most often in live delivery. Have these answ
 
 ::: details Copilot Studio trial activates but they can't publish agents
 **Check:** A trial license alone does not permit publishing. Also check the maker's entitlement, environment roles, and available tenant/environment capacity.
-**Action:** Have the administrator validate the supported publishing configuration in the [licensing FAQ][licensing-faq]. The authors setting controls access; it does not remove a trial's publishing restriction. Use a licensed facilitator demonstration if publishing cannot be provisioned.
+**Action:** Have the administrator validate the supported publishing configuration in the [licensing FAQ][licensing-faq]. The pay-as-you-go users setting controls access; it does not remove a trial's publishing restriction. Use a licensed facilitator demonstration if publishing cannot be provisioned.
 :::
 
 ::: details Environment or flow access is blocked
