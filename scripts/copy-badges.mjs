@@ -7,7 +7,7 @@
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import matter from "gray-matter";
+import { parseFrontmatter } from "./safe-frontmatter.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(__dirname, "../docs");
@@ -48,7 +48,7 @@ for (const sectionEntry of fs.readdirSync(docsDir, { withFileTypes: true })) {
     const indexPath = path.join(sectionDir, missionEntry.name, "index.md");
     if (!fs.existsSync(indexPath)) continue;
 
-    const { data: frontmatter } = matter(fs.readFileSync(indexPath, "utf-8"));
+    const { data: frontmatter } = parseFrontmatter(fs.readFileSync(indexPath, "utf-8"));
     if (!frontmatter.badge) continue;
 
     const badgeSrc = path.resolve(path.dirname(indexPath), frontmatter.badge);
