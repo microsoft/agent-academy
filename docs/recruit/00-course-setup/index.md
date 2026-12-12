@@ -124,9 +124,9 @@ Using the same Microsoft 365 tenant in Step 1, sign up for a Power Apps Develope
 
 ## Step 4: Enable Ability to Publish with the Copilot Studio Trial
 
-The Copilot Studio trial recently changed and it does not allow publishing of agents by default. To enable publishing, you have to add yourself to the Copilot Studio Authors role in the Power Platform Admin Center.
+The Copilot Studio trial recently changed and it does not allow publishing of agents by default. To enable publishing, you have to add yourself to the **Copilot Studio pay-as-you-go users** setting in the Power Platform Admin Center. It was called **Copilot Studio authors** before Microsoft renamed it.
 
-First, you need a security group to hold everyone you want to be able to publish. This is what you'll associate with the Copilot Studio Authors role.
+First, you need a security group to hold everyone you want to be able to publish. This is what you'll associate with the Copilot Studio pay-as-you-go users setting.
 
 1. Navigate to the [Microsoft 365 admin center](https://admin.cloud.microsoft).
 1. Expand the **Teams & groups** tab and select **Active teams & groups**
@@ -170,21 +170,21 @@ First, you need a security group to hold everyone you want to be able to publish
 
     ![Tenant settings in Power Platform admin center](images/pp-admin-tenantsettings.png)
 
-1. Select the **Copilot Studio authors** option
+1. Select the **Copilot Studio pay-as-you-go users** option
 
-    ![Copilot Studio authors security settings](images/pp-authors.png)
+    ![Copilot Studio pay-as-you-go users security settings](images/pp-authors.png)
 
-1. Select **Edit** (pencil icon) for the **Copilot Studio authors** setting.
+1. Select **Edit** (pencil icon) for the **Copilot Studio pay-as-you-go users** setting.
 
-    ![Edit Copilot Studio author security settings](images/pp-pencil.png)
+    ![Edit Copilot Studio pay-as-you-go users security settings](images/pp-pencil.png)
 
 1. Select your security group from the list and select **Done**
 
-    ![Select security group for Copilot Studio authors](images/pp-securitygroup.png)
+    ![Select security group for Copilot Studio pay-as-you-go users](images/pp-securitygroup.png)
 
 1. Verify your security group is there and select **Save**
 
-    ![Save Copilot Studio author security settings](images/pp-save.png)
+    ![Save Copilot Studio pay-as-you-go users security settings](images/pp-save.png)
 
 ## 🔧 Required Setup (Everyone) {#required-setup-everyone}
 
