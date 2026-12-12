@@ -11,6 +11,7 @@ import { parseFrontmatter } from "./safe-frontmatter.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(__dirname, "../docs");
+const realDocsDir = fs.realpathSync(docsDir);
 const publicImagesDir = path.resolve(docsDir, "public/images");
 const COURSE_BADGE_PATTERN = /!\[[^\]]*\]\((?<badgePath>[^)]*mcs-agent-academy-[^)]+-badge\.(?:png|jpe?g|svg|webp))\)/g;
 
@@ -24,14 +25,28 @@ fs.mkdirSync(publicImagesDir, { recursive: true });
 let copied = 0;
 const copiedDestinations = new Set();
 
+function isWithinDirectory(directory, file) {
+  const relative = path.relative(directory, file);
+  return relative !== "" && relative !== ".." &&
+    !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+}
+
 function copyBadge(badgeSrc) {
+  if (!isWithinDirectory(docsDir, badgeSrc)) {
+    throw new Error(`Badge source must stay within docs: ${badgeSrc}`);
+  }
   if (!fs.existsSync(badgeSrc)) return;
+
+  const realBadgeSrc = fs.realpathSync(badgeSrc);
+  if (!isWithinDirectory(realDocsDir, realBadgeSrc)) {
+    throw new Error(`Badge source must stay within docs: ${badgeSrc}`);
+  }
 
   const destName = path.basename(badgeSrc);
   const dest = path.join(publicImagesDir, destName);
   if (copiedDestinations.has(dest)) return;
 
-  fs.copyFileSync(badgeSrc, dest);
+  fs.copyFileSync(realBadgeSrc, dest);
   copiedDestinations.add(dest);
   copied++;
   console.log(`Copied: ${path.relative(docsDir, badgeSrc)} -> public/images/${destName}`);

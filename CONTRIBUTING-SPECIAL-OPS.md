@@ -67,7 +67,7 @@ last-edited-date: 2026-04-02
 | `time` | number | Yes | Estimated completion time in minutes. Must be greater than 0. |
 | `harness` | string \| string[] | No | The Microsoft Copilot Studio harness used by the agent: `standard` or `microsoft-copilot`. Use an array only when the mission supports both harnesses. |
 | `description` | string | Yes | Mission description (minimum 10 characters). Used in mission cards and the `<missions />` grid. |
-| `badge` | string | Yes | Relative path to the badge image in the shared assets folder (for example `../assets/Badge_Name.png`). |
+| `badge` | string | Yes | Relative path to the badge image in the shared assets folder (for example `../assets/Badge_Name.png`). The resolved source, including any symlink target, must stay inside `docs/`. |
 | `products` | string[] | Yes | Array of product slugs from `docs/.vitepress/data/products.json`. |
 | `industries` | string[] | Yes | Array of industry slugs from `docs/.vitepress/data/industries.json`. |
 | `created-date` | date | Yes | ISO date when the mission was first published. |
