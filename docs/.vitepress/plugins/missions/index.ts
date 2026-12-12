@@ -1,7 +1,7 @@
 import type { Plugin } from "vite";
 import path from "node:path";
 import fs from "node:fs";
-import matter from "gray-matter";
+import { parseFrontmatter } from "../../../../scripts/safe-frontmatter.mjs";
 import { parseCredits, type CreditsRange } from "../credits/parseCredits";
 
 const VIRTUAL_MODULE_ID = "virtual:missions-data";
@@ -68,7 +68,7 @@ function loadMissions(docsDir: string): MissionData[] {
       if (!fs.existsSync(indexPath)) continue;
 
       const raw = fs.readFileSync(indexPath, "utf-8");
-      const { data: frontmatter, content } = matter(raw);
+      const { data: frontmatter, content } = parseFrontmatter(raw);
 
       if (frontmatter.hide === true) continue;
 
