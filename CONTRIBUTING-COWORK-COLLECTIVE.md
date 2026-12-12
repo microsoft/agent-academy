@@ -66,7 +66,7 @@ last-edited-date: 2026-04-06
 | `time` | number | Yes | Estimated completion time in minutes. Must be greater than 0. |
 | `description` | string | Yes | Mission description (minimum 10 characters). Used in mission cards. |
 | `section` | string | Yes | Must be `cowork-collective`. Identifies this mission as part of the Cowork Collective. |
-| `badge` | string | Yes | Relative path to the badge image in the shared assets folder (for example `../assets/Badge-name.png`). |
+| `badge` | string | Yes | Relative path to the badge image in the shared assets folder (for example `../assets/Badge-name.png`). The resolved source, including any symlink target, must stay inside `docs/`. |
 | `products` | string[] | Yes | Array of product slugs from `docs/.vitepress/data/products.json`. Typically includes `microsoft-365-copilot` and `copilot-cowork`. |
 | `industries` | string[] | Yes | Array of industry slugs from `docs/.vitepress/data/industries.json`. |
 | `created-date` | date | Yes | ISO date when the mission was first published. |
