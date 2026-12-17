@@ -373,7 +373,8 @@ The **Agent** card and **Agents** area create and manage agents that use the Mic
 
     ![Hiring Agent recruitment instructions configured](./assets/m01-1-3-4-hiring-agent-instructions.png)
 
-1. Before the first save, open the more options menu, **Settings**, **Agent details**.
+1. Before the first save, open the more options menu and select **Settings**. The **Agent settings**
+   dialog opens on **Agent details**.
 
    ![More options menu with Settings highlighted](./assets/m01-1-3-5-build-02-more-options.png)
 
@@ -392,9 +393,12 @@ The **Agent** card and **Agents** area create and manage agents that use the Mic
    > the solution to **Operative** places the agent (and everything you add to it) in the same
    > solution as the data, and gives it the `ppa_` schema prefix.
 
-1. Close **Settings**, then select **Save**. The URL changes to include the new agent's id - your **Hiring Agent** now exists in the **Operative** solution.
+1. Select **Done** to close **Agent settings**.
 
-   ![Agent settings with Close and Save highlighted](./assets/m01-1-3-7-hiring-agent-saved.png)
+1. Select **Save**. The URL changes to include the new agent's id - your **Hiring Agent** now exists in
+   the **Operative** solution.
+
+   ![Hiring Agent Build canvas after successful save](./assets/m01-1-3-7-hiring-agent-saved.png)
 
    If **Work IQ** is listed under **Tools**, select its **Remove** icon, then select **Save**.
 
