@@ -396,15 +396,22 @@ Like the Hiring Agent's baseline in Mission 02, this first set asks the speciali
 
 1. Confirm the saved `Interview Agent baseline` shows four cases and **Data type: Single response**.
 
-    ![Saved Interview Agent baseline with four cases](./assets/m03-3-5-6-manage-user-profile.png)
+    ![Interview Agent baseline with four cases listed](./assets/m03-3-5-5-four-cases-listed.png)
 
-1. Open `Interview Agent baseline`, confirm **Compare meaning**, then check **Connections**. This
-   Shared-account specialist shows **No tools to connect**; no evaluation user selection is required.
-   The evaluation uses the pass score of **70** saved earlier.
+1. Open `Interview Agent baseline` and confirm **Compare meaning** uses the pass score of **70**. Under
+   **Additional configuration**, beside **User profile**, select **Manage**. In **Manage profile and
+   connections**, verify or select your authenticated user account, then select **Save**.
 
-1. Select **Run**. All four cases should come back **Pass**, giving a **100% pass rate**. Each case is judged against the saved **Compare meaning** threshold of **70**:
+   No separate tool connections appear for this Shared account baseline.
 
-    ![Interview Agent evaluation with four passing cases](./assets/m03-3-5-8-eval-live-21-interview-100pass.png)
+    ![Authenticated user selected for the Interview Agent evaluation](./assets/m03-3-5-6-manage-user-profile.png)
+
+1. Select **Run**. Evaluation generation and grading can take several minutes. An initial blank
+   **Running** state does not mean the evaluation failed; wait for each case to receive a result. All
+   four cases should come back **Pass**, giving a **100% pass rate**. Each case is judged against the
+   saved **Compare meaning** threshold of **70**:
+
+    ![Interview Agent evaluation with all four cases passing](./assets/m03-3-5-8-interview-100pass.png)
 
 If a case shows **Fail**, compare the agent's response with the expected answer and the grader's explanation before changing the instructions. Check whether the response breaks a rule, the expected answer is inaccurate, or the language-model grader has judged an acceptable response differently. Generated responses and grading can vary between runs. Correct the identified problem and rerun the complete set until all four cases pass.
 
