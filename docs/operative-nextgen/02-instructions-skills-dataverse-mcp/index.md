@@ -19,7 +19,7 @@ products: [copilot-studio, dataverse]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-10-29
+last-edited-date: 2026-12-17
 ---
 
 # 🚨 Mission 02: Instructions, Skills and Dataverse MCP {#mission-02-instructions-skills-and-dataverse-mcp}
@@ -274,11 +274,11 @@ To keep the hiring system maintainable, we need to build it as a small set of **
 
    All three go on the same **Create from blank** panel - **Name**, **Description**, and **Instructions**:
 
-   ![Completed resume-intake skill creation form](./assets/m02-2-1-5-build-16-skill-blank.png)
+   ![Resume intake skill instructions entered](./assets/m02-2-1-5-resume-intake-instructions.png)
 
 1. Select **Create**. The skill appears under **Skills** on the Build canvas, then select **Save**.
 
-    ![Skill created on the agent](./assets/m02-2-1-6-build-17-skill-created.png)
+    ![Resume intake skill created on the agent](./assets/m02-2-1-6-resume-intake-created-clean.png)
 
 > [!TIP] One skill, one job
 > `resume-intake` does exactly one thing - intake - and its description says so. Matching and creating
@@ -298,23 +298,29 @@ The skill now describes the intake procedure but still cannot reach a hiring rec
 
 1. In the **Add a tool** dialog, select the **Model Context Protocol (MCP)** filter. The catalog lists the available Model Context Protocol servers.
 
-    ![Tool catalog filtered to Dataverse MCP servers](./assets/m02-2-2-2-build-04-mcp-list.png)
+    ![Tool catalog filtered to Dataverse MCP servers](./assets/m02-2-2-2-mcp-list.png)
+
+   > [!NOTE] If the tool catalog briefly shows **Couldn't load connectors**, select **Try again**.
+   > If the **Model Context Protocol (MCP)** category is available, you can select it and continue -
+   > the MCP server list may load even while the connector category shows the transient warning.
 
 1. Select **Microsoft Dataverse MCP Server**. Its detail panel opens. Select **Add** to install the server. If connection setup appears, select or create a Dataverse connection for your account and complete the setup.
 
-   ![Dataverse MCP server detail with Add highlighted](./assets/m02-2-2-3-build-05-dataverse-mcp-detail.png)
+   ![Dataverse MCP server detail with Add highlighted](./assets/m02-2-2-3-dataverse-mcp-detail.png)
 
 1. Confirm the server now appears under **Tools** on the Build canvas.
 
-    ![Dataverse MCP server added successfully](./assets/m02-2-2-4-build-06-dataverse-mcp-added.png)
+    ![Dataverse MCP server added successfully](./assets/m02-2-2-4-dataverse-mcp-added.png)
 
-1. Select the **Microsoft Dataverse MCP Server** tool. In **Edit Microsoft Dataverse MCP Server**, review the tools available. **Allow all** is on by default. Check that **Authentication mode** is **User**, so the agent's data calls run as the **signed-in user**.
-
-   ![Dataverse MCP actions and User authentication mode](./assets/m02-2-2-5-dataverse-mcp-tools.png)
+1. Select the **Microsoft Dataverse MCP Server** tool. In **Edit tool**, review the tools available.
+   **Allow all** is on by default. Check that **Authentication** is **End user account**, so the
+   agent's data calls run as the signed-in user.
 
 1. Turn **Allow all** off, then enable only **Search**, **Describe**, **Read query**, **Create record**, and **Update record**. Leave the schema-level actions (**Create table**, **Update table**, and **Delete table**) off. The Hiring Agent reads and writes records without changing the data model.
 
-   Scroll through the entire tool list and check every toggle against this table before selecting **Confirm**. The screenshot shows only part of the list. Rows can display the underscore identifiers shown in parentheses.
+   Scroll through the entire tool list and check every toggle against this table before selecting
+   **Done**. The screenshot shows only part of the list. Rows can display the underscore identifiers
+   shown in parentheses.
 
    | Tool | State |
    | --- | --- |
@@ -326,11 +332,12 @@ The skill now describes the intake procedure but still cannot reach a hiring rec
    | Update record (`update_record`) | ✅ |
    | Delete record (`delete_record`) | ❌ |
    | Search (`search`) | ✅ |
+   | Invoke api (`invoke_api`) | ❌ |
+   | List skill versions (`list_skill_versions`) | ❌ |
    | Upsert skill (`upsert_skill`) | ❌ |
    | Create skill resource (`create_skill_resource`) | ❌ |
    | Delete skill (`delete_skill`) | ❌ |
    | Describe (`describe`) | ✅ |
-   | Search data (`search_data`) | ❌ |
    | Init file upload (`init_file_upload`) | ❌ |
    | Commit file upload (`commit_file_upload`) | ❌ |
    | File download (`file_download`) | ❌ |
@@ -339,11 +346,14 @@ The skill now describes the intake procedure but still cannot reach a hiring rec
 
    Restricting an agent to only the operations it needs is a core safety practice - an agent that *can't* drop a table can't be talked into dropping one - so give it the least access that still does the job.
 
-1. Select **Confirm**, then **Save** the agent.
+1. Select **Done**, then **Save** the agent.
 
-1. Remove the default **"Search all websites"** knowledge source so the agent answers **only** from your hiring data: open the **Knowledge** panel, select the **Search all websites** entry, and delete it. Leaving it in lets the agent answer a question like *"what job roles are open?"* from public job boards instead of your Job Role table - which we want to prevent from ever happening.
+1. Verify that web search has not been added under **Knowledge**, so the agent answers only from your
+   hiring data. If selecting **Search all websites** opens the **Add public websites** dialog with an
+   **Add to agent** action, it is available but not installed. Select **Cancel** and leave it
+   unconfigured.
 
-   ![The Search all websites knowledge source selected for removal](./assets/m02-2-2-8-web-knowledge-removed.png)
+   ![Add public websites dialog showing web search is not added](./assets/m02-2-2-8-web-knowledge-not-added.png)
 
 > [!TIP] One MCP Server, many tools
 > You added a single MCP server, but the agent can now use `search`, `describe`, `read_query`,
@@ -366,9 +376,7 @@ To check that the MCP connection returns current Dataverse records, ask the agen
    | --- | --- |
    | **New chat** | Clears the conversation and starts a fresh session, so nothing you asked earlier carries over into the next answer |
    | **History** | Shows conversation history from Preview, evaluations, and the published agent |
-   | **End-user preview** | Switches between the builder's view and the published experience. Leave it **off** while you build and you see the agent's reasoning and every tool call; turn it **on** and you see only the reply, exactly as a real user would |
-
-    ![Hiring Agent Preview session controls](./assets/m02-2-3-1-build-07-preview.png)
+   | **Debug mode** | Shows the agent's reasoning and tool calls when **on**. Turn it **off** to see only the reply, as an end user would |
 
 1. Ask a question that requires live data:
 
@@ -382,7 +390,7 @@ To check that the MCP connection returns current Dataverse records, ask the agen
 
 1. The agent runs `search` / `describe` / `read_query` and returns the live rows - the **5 active job roles** you imported in Mission 01:
 
-    ![Five job roles returned from Dataverse](./assets/m02-2-3-3-build-09-mcp-result.png)
+    ![Five live job roles returned from Dataverse with Debug mode on](./assets/m02-2-3-4-live-job-roles.png)
 
    The agent lists all five imported sample roles - **J1000 Power Automate Specialist, J1001 Power BI Analyst, J1002 Power Platform Architect, J1003 Power Platform Consultant,** and **J1004 Power Platform Developer** - and summarizes them as *"5 active job roles."*
 
@@ -396,11 +404,10 @@ To check that the MCP connection returns current Dataverse records, ask the agen
 
    ![Hiring Agent explains the resume-intake skill](./assets/m02-2-3-4-build-41-j1004-criteria.png)
 
-   > [!TIP] End-user preview
-   > The **End-user preview** toggle above the chat changes what Preview shows you. Leave it **off**
-   > while you build and you see the agent's reasoning and every tool call it makes, such as `describe`
-   > and `read_query` in the preceding job-role query. Turn it **on** and all of that is hidden, leaving just the reply, which is
-   > exactly what someone chatting with the published agent would see.
+   > [!TIP] Debug mode
+   > Leave **Debug mode** on while you build to see the agent's reasoning and every tool call it makes,
+   > such as `describe` and `read_query` in the preceding job-role query. Turn it off to hide that
+   > detail and see only the reply, which is what someone chatting with the published agent would see.
 
 ### 2.4 Adding evals to your agent
 
