@@ -397,12 +397,12 @@ To check that the MCP connection returns current Dataverse records, ask the agen
 1. Next we need to check that the agent can discover and explain the skill we created. Select **New chat**, then ask:
 
    ```text
-   What can the resume-intake skill do for me?
+   Explain how you intake a resume.
    ```
 
    The reply should explain the file type and size checks, Candidate email deduplication, creation of a linked **Resume**, and reporting both record numbers and whether the Candidate was reused or created. It should stop at intake. This question checks the agent's explanation; Mission 05 tests the complete intake procedure with a resume.
 
-   ![Hiring Agent explains the resume-intake skill](./assets/m02-2-3-4-build-41-j1004-criteria.png)
+   ![Hiring Agent loads the resume-intake skill and explains its process](./assets/m02-2-3-5-resume-intake-explained.png)
 
    > [!TIP] Debug mode
    > Leave **Debug mode** on while you build to see the agent's reasoning and every tool call it makes,
@@ -421,9 +421,9 @@ Evaluations can also run cases that use tools through their configured connectio
 
    ![Publish command on the Hiring Agent toolbar](./assets/m02-2-4-1-publish-command.png)
 
-1. In the publication dialog, select **Publish agent**.
+1. In the publication dialog, select **Publish**.
 
-   ![Publish agent button in the publication dialog](./assets/m02-2-4-1-publish-confirmation.png)
+   ![Publish button in the Publish agent dialog](./assets/m02-2-4-1-publish-dialog.png)
 
 1. Wait for **Your agent is published**, then select **Done**.
 
@@ -447,7 +447,8 @@ Evaluations can also run cases that use tools through their configured connectio
 
    ![Single response evaluation named Hiring Agent baseline](./assets/m02-2-4-2-single-response-baseline.png)
 
-1. Open the **General quality** menu, select **Delete test method**, then confirm **Remove**.
+1. Open the secondary menu on the **General quality** chip, select **Delete test method**, then confirm
+   **Remove**.
 
    ![Default quality menu with Delete test method](./assets/m02-2-4-3-delete-general-quality.png)
 
@@ -482,23 +483,25 @@ Evaluations can also run cases that use tools through their configured connectio
 
    ![Saved evaluation test set with all four cases](./assets/m02-2-4-9-evaluation-profile-saved.png)
 
-1. Open the set, confirm **Compare meaning**, then select **Connect 5 tools** under **Connections**.
+1. Open the set and confirm **Compare meaning** is configured with a pass score of **70**.
 
    ![Saved test set ready for an evaluation run](./assets/m02-2-4-10-evaluate-run-started.png)
 
-1. In **Manage connections**, open **Microsoft Dataverse** and confirm the connection you used for the Dataverse MCP server is selected.
+1. Under **Additional configuration**, beside **User profile**, select **Manage**. In **Manage profile
+   and connections**, verify or select your authenticated user account, then select **Save**.
 
-   ![Dataverse connection selected for the evaluation tools](./assets/m02-2-4-11-evaluation-profile-account.png)
+   This user profile supplies the credentials for tools the evaluation uses.
 
-1. Select **Save**.
-
-   ![Evaluation connections ready to save](./assets/m02-2-4-12-evaluation-profile-save.png)
+   ![Authenticated user selected in Manage profile and connections](./assets/m02-2-4-11-evaluation-profile-account.png)
 
 1. Select **Run**, then read the result. All four cases should **Pass**, giving a **100% pass rate**. Each case is judged against the saved **Compare meaning** threshold of **70**; the overall pass rate counts passing cases and is not their individual similarity score.
 
+   The production-tested run completed all four cases in **00:00:55** and used **21 credits**. Duration
+   and credit usage can vary between runs.
+
    If a case fails, compare its response with the expected answer and the grader's explanation. Correct the identified issue and rerun the complete set. Responses and language-model grading can vary between runs.
 
-   ![All four self-knowledge cases pass the Compare meaning threshold](./assets/m02-2-4-13-eval-live-20-hiring-100pass.png)
+   ![All four evaluation cases passed in 55 seconds using 21 credits](./assets/m02-2-4-13-eval-100pass.png)
 
 ## ✅ Mission Complete {#mission-complete}
 
