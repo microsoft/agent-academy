@@ -152,9 +152,15 @@ The rest of the course depends on one environment containing the hiring tables, 
 
 Before the agent can read or write hiring data, its Dataverse tables and the Hiring Hub app need to exist in your environment.
 
-1. Open **[Copilot Studio](https://copilotstudio.microsoft.com)**. Confirm the Home page shows **Agent**, **Workflow**, and **App (preview)** cards, and the left navigation shows **Home**, **Agents**, **Workflows**, and **Apps (Preview)**. Check the **environment picker** at the bottom and confirm it names your course environment. If it shows a different one, select the picker and switch before going any further.
+1. Open **[Copilot Studio](https://copilotstudio.microsoft.com)**.
 
-   ![Agent and Workflow cards beside the environment picker](./assets/m01-1-1-1-course-environment-home.png)
+1. Confirm the Home page shows **Agent**, **Workflow**, and **App (preview)** cards, and the left
+   navigation shows **Home**, **Agents**, **Workflows**, and **Apps (Preview)**.
+
+1. Check the **environment picker** at the bottom and confirm it names your course environment. If it
+   shows a different one, select the picker and switch before going any further.
+
+   ![Production Home page and environment picker](./assets/m01-1-1-1-course-environment-home.png)
 
    > [!WARNING] Always check your environment first
    > Get into the habit of checking the picker before you follow any instruction - the rest of the
@@ -162,13 +168,18 @@ Before the agent can read or write hiring data, its Dataverse tables and the Hir
    > missing, or a screen doesn't look like the one in the guide, check the environment picker before
    > anything else.
 
-1. At the bottom of the left navigation, select **More**.
+1. Select **More options** (`...`) next to your account at the bottom of the left navigation.
 
-   ![Copilot Studio home with More highlighted](./assets/m01-1-1-2-solutions-nav.png)
+1. Select **Open classic experience**.
 
-1. Under **Explore**, select **Solutions**. It opens in a new browser tab.
+   > [!NOTE] First time in the classic experience?
+   > A one-time **What's new in Copilot Studio** prompt may appear. Select **Got it** or close the
+   > prompt before you continue.
 
-   ![Explore menu with the Solutions option highlighted](./assets/m01-1-1-3-solutions-open.png)
+1. In classic Copilot Studio, select **Explore Power Platform**.
+
+1. Select **Solutions**. The Solutions list opens in a new browser tab with **Unmanaged**, **Managed**,
+   and **All** tabs.
 
 1. Download the prepared solution (`Operative_3_0_0_0.zip`):
 
@@ -176,21 +187,24 @@ Before the agent can read or write hiring data, its Dataverse tables and the Hir
 
    Keep the solution as a ZIP; upload it directly without extracting it.
 
-   When the download finishes, select **Import solution** on the command bar.
-
-   ![Solutions command bar with Import solution highlighted](./assets/m01-1-1-4-operative-download-ready.png)
+1. When the download finishes, select **Import solution** on the command bar.
 
 1. In **Import a solution**, select **Browse**.
 
    ![Import a solution panel ready to browse](./assets/m01-1-1-5-import-solution-panel.png)
 
-1. Select the downloaded solution, then select **Next**.
+1. Select the downloaded solution.
 
    ![Operative solution selected with Next ready](./assets/m01-1-1-6-browse-solution.png)
 
-1. Check the details, then select **Import**.
+1. Select **Next**.
+
+1. Review the solution details, including the **Operative** name, **Power Platform Advocates**
+   publisher, and version **3.0.0.0**.
 
    ![Operative import details with publisher and version](./assets/m01-1-1-7-import-confirm.png)
+
+1. Select **Import**.
 
    > [!NOTE]
    > On success you'll see a green notification bar: *"Solution 'Operative' imported successfully."*
