@@ -7,7 +7,7 @@ next:
   link: "/operative-nextgen/02-instructions-skills-dataverse-mcp"
 hide: false
 preview: true
-short-description: Deploy the hiring data model and create your central orchestrator agent in the new Copilot Studio experience
+short-description: Deploy the hiring data model and create your central orchestrator agent in the Microsoft Copilot harness experience
 difficulty: 2
 codename: OPERATION TALENT SCOUT
 time: 45
@@ -17,7 +17,7 @@ products: [copilot-studio, dataverse]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-10-29
+last-edited-date: 2026-12-17
 ---
 
 # 🚨 Mission 01: Establish the Hiring Hub {#mission-01-establish-the-hiring-hub}
@@ -33,14 +33,14 @@ import evaluationCriteriaUrl from './assets/sample-data/evaluation-criteria.csv?
 
 Welcome, Agent. In this first mission you'll import the shared Dataverse data model and create the **Hiring Agent** that the rest of the course extends.
 
-You'll import a pre-built solution containing the hiring tables and model-driven app, load the sample data, then create the orchestrator in the **new Microsoft Copilot Studio experience**.
+You'll import a pre-built solution containing the hiring tables and model-driven app, load the sample data, then create the orchestrator in the **Microsoft Copilot harness experience**.
 
 The tables, app, and agent remain in place for later missions, where you'll add a connected specialist, focused skills, and autonomous workflows.
 
-> [!IMPORTANT] Work in the current Copilot Studio experience
-> This course uses Copilot Studio at `https://copilotstudio.preview.microsoft.com`. If you see a **New
-> experience** toggle anywhere in the product, keep it **on** throughout - every screen and step in this
-> course assumes it.
+> [!IMPORTANT] Work in the Microsoft Copilot harness experience
+> This course uses Copilot Studio at `https://copilotstudio.microsoft.com`. The production Home page
+> opens under `/environments/<environment-id>/home`, and every screen and step in this course assumes
+> the Microsoft Copilot harness experience.
 
 ## 🔎 Objectives {#objectives}
 
@@ -152,7 +152,7 @@ The rest of the course depends on one environment containing the hiring tables, 
 
 Before the agent can read or write hiring data, its Dataverse tables and the Hiring Hub app need to exist in your environment.
 
-1. Open **[Copilot Studio (new experience)](https://copilotstudio.preview.microsoft.com)**. Confirm the home page shows **Agent** and **Workflow** cards. Some rollout versions also label these **GitHub Copilot**; they use the Microsoft Copilot harness, as explained in the [course naming update](../index.md#harness-naming-update). Expand the left navigation, then check the **environment picker** at the bottom and confirm it names your course environment. If it shows a different one, select the picker and switch before going any further.
+1. Open **[Copilot Studio](https://copilotstudio.microsoft.com)**. Confirm the Home page shows **Agent**, **Workflow**, and **App (preview)** cards, and the left navigation shows **Home**, **Agents**, **Workflows**, and **Apps (Preview)**. Check the **environment picker** at the bottom and confirm it names your course environment. If it shows a different one, select the picker and switch before going any further.
 
    ![Agent and Workflow cards beside the environment picker](./assets/m01-1-1-1-course-environment-home.png)
 
@@ -296,9 +296,9 @@ Now import the Evaluation Criteria sample data. Follow these steps:
 
 With the data layer in place, we'll create the Hiring Agent that later missions will equip with skills, tools, a connected specialist, and a workflow.
 
-The home-card and agent-list labels may still say **GitHub Copilot** during the rename rollout. These identify the Microsoft Copilot harness; see the [course naming update](../index.md#harness-naming-update).
+The **Agent** card and **Agents** area create and manage agents that use the Microsoft Copilot harness; see the [course naming update](../index.md#harness-naming-update).
 
-1. Go to **[Copilot Studio (new experience)](https://copilotstudio.preview.microsoft.com)**. Expand the left navigation and make sure the bottom-left **environment picker** shows the same environment.
+1. Go to **[Copilot Studio](https://copilotstudio.microsoft.com)**. Confirm you are on the **Home** page, then make sure the bottom-left **environment picker** shows the same environment.
 
    ![Copilot Studio home in course environment](./assets/m01-1-3-1-hiring-agent-home.png)
 
