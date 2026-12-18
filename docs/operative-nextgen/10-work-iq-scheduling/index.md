@@ -18,7 +18,7 @@ products: [copilot-studio, microsoft-365, outlook]
 industries:
   - hr
 created-date: 2026-08-14
-last-edited-date: 2026-10-29
+last-edited-date: 2026-12-18
 ---
 
 # 🚨 Mission 10: Schedule Interviews with Work IQ {#mission-10-schedule-interviews-with-work-iq}
@@ -52,6 +52,7 @@ You already saw the "one server, all its actions" pattern with the Dataverse MCP
 | **People** | People in your organization - who someone is, who they report to, how to reach them |
 | **Calendar** | Microsoft **Outlook Calendar** operations, including free/busy lookups and creating events |
 | **Outlook mail**, **Teams**, **OneDrive**, **SharePoint** | The matching mail, chat and file capabilities |
+| **Business Apps** | Business data from supported Microsoft 365 business applications |
 
 Keep only the sources a scenario needs and set each source's **Access level**. Scheduling needs **People** at **Read-only** to resolve a colleague's account, and **Calendar** at **Read-write** to read free/busy and create the event.
 
@@ -74,7 +75,7 @@ Work IQ reads free/busy for people **in your organization**, so "find a time we 
 Before you start this lab you need:
 
 - The **Interview Agent** from [Mission 03](../03-connected-agent/index.md), published, with its **Interview Agent baseline** evaluation set
-- A **second test user** in your tenant with a provisioned mailbox and **at least one appointment with you in the next 24 hours**, so the availability lookups have something to find
+- A **second test user** in your tenant with a provisioned mailbox and calendar availability in the next five business days
 - A **controlled course identity** for Work IQ - never a personal or production account
 
 ### 10.1 Add Work IQ and supervised scheduling
@@ -89,9 +90,9 @@ First we need to give the Interview Agent the Work IQ sources scheduling needs, 
 
    ![The tool catalog filtered to MCP servers](./assets/m10-10-1-2-work-iq-catalog.png)
 
-1. Select **Work IQ** and review its **Sources**.
+1. Select **Work IQ** and review its **Sources**. The production list also includes **Business Apps**; leave it unselected for this scheduling scenario.
 
-   ![The Work IQ detail panel with its Sources](./assets/m10-10-1-3-user-connection.png)
+   ![The Work IQ detail panel with its default Sources](./assets/m10-10-1-3-user-connection.png)
 
 1. Remove **SharePoint**, **OneDrive**, **Outlook mail** and **Teams**, leaving **People** and **Calendar** selected. Select **Configure People** and set **Access level** to **Read-only**.
 
@@ -185,7 +186,7 @@ First we need to give the Interview Agent the Work IQ sources scheduling needs, 
 
    ![Scheduling instructions configured on the Interview Agent](./assets/m10-10-1-8-safety-scheduling-instructions.png)
 
-1. Select **Save**, then **Publish**, and confirm with **Publish agent**.
+1. Select **Save**, then **Publish**. In the **Publish agent** dialog, select **Publish**. When **Your agent is published** appears, select **Done**.
 
    ![The completed scheduling instructions ready to save and publish](./assets/m10-10-1-9-save-safety-scheduling-instructions.png)
 
@@ -204,9 +205,9 @@ Next we put those tools to work in **Preview**, where we can watch the availabil
    dates and times in the UTC time zone.
    ```
 
-   If a **Permission Required** card appears, review and allow the requested people lookup or calendar operation.
+   If a **Permission Required** card appears, review and allow the requested people lookup or calendar operation. An existing Work IQ authorization can suppress this card; if no card appears, continue with the result.
 
-   ![Authorized Work IQ calls in the Preview trace](./assets/m10-10-2-1-consent-cards.png)
+   ![The People and Calendar calls returning mutually free times in Preview](./assets/m10-10-2-1-consent-cards.png)
 
 1. Start a **New chat** to check the calendar independently of the people lookup. Send the following prompt using the same interviewer's email address:
 
@@ -224,6 +225,10 @@ Next we put those tools to work in **Preview**, where we can watch the availabil
    Allow any requested calendar operation, then review the three mutually free options. If the agent cannot verify availability, stop before booking.
 
    ![Three mutually free times returned by Work IQ](./assets/m10-10-2-2-availability-options.png)
+
+   > [!NOTE]
+   > `FindMeetingTimes` can return an organizational holiday that falls inside the requested date
+   > window. Review the dates before choosing a slot.
 
 1. Confirm one of the slots the agent actually offered, to create the event:
 
@@ -276,9 +281,9 @@ Next we will check that the published rules make the agent offer the meeting aft
 
 Next we will add a scheduling case to the saved evaluation set, so the agent's scheduling steps stay covered by the regression run.
 
-1. Keep the **Interview Agent baseline** set all-green by adding a case the agent answers from its instructions - no calendar call, no invitation. In the left navigation select **Agents**, open the **Interview Agent**, go to its **Evaluate** tab and open that set.
+1. Keep the **Interview Agent baseline** set all-green by adding a case the agent answers from its instructions - no calendar call, no invitation. The baseline has the four cases created in Mission 03; the Mission 04 safety cases remain in the separate **Interview Agent - AI Safety Evals** set. In the left navigation select **Agents**, open the **Interview Agent**, go to its **Evaluate** tab and open **Interview Agent baseline**.
 
-   ![The Interview Agent baseline set ready to be extended](./assets/m10-10-4-1-evaluate-agent-open.png)
+   ![The Evaluate tab showing the separate baseline and AI safety evaluation sets](./assets/m10-10-4-1-evaluate-agent-open.png)
 
 1. Add this Question and Expected response:
 
