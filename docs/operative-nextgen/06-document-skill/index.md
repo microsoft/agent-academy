@@ -18,7 +18,7 @@ products: [copilot-studio, dataverse]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-10-29
+last-edited-date: 2026-12-17
 ---
 
 # 🚨 Mission 06: Generate Documents with a Python Skill {#mission-06-generate-documents-with-a-python-skill}
@@ -373,7 +373,7 @@ We'll upload and save the `.zip`, then test document generation in **Preview** i
 
    ![Upload a skill (SKILL.md or .zip with Python)](./assets/m06-6-2-2-upload-a-skill.png)
 
-1. Drag in the tested reference **`interview-prep-document-skill.zip`** you downloaded above. **`SKILL.md` must sit at the root of the zip**, not inside a nested folder - if it's nested, the skill fails to import. The skill then appears under **Skills** alongside `resume-intake`, `role-matching` and `application-handling`. Select **Save**.
+1. Drag in the tested reference **`interview-prep-document-skill.zip`** you downloaded above. **`SKILL.md` must sit at the root of the zip**, not inside a nested folder - if it's nested, the skill fails to import. The upload saves the skill automatically, and it appears under **Skills** alongside `resume-intake`, `role-matching` and `application-handling`.
 
    ![The Skills panel showing all four skills](./assets/m06-6-2-3-document-skill-added.png)
 
@@ -442,7 +442,7 @@ We'll upload and save the `.zip`, then test document generation in **Preview** i
 With the skill configured, we will generate a document from live data, inspect it, then request a second document for the same application to compare the layouts.
 
 If the skill does not load, refresh the browser, select **New chat** in **Preview**,
-and try again. If it is still unavailable, check that the skill was uploaded and saved.
+and try again. If it is still unavailable, check that the skill appears under **Skills**.
 
 > [!NOTE]
 > **Skill incomplete** means the trace has not marked the skill's execution as complete, not that the skill itself is unfinished.
@@ -473,7 +473,7 @@ and try again. If it is still unavailable, check that the skill was uploaded and
 
    ![Preview with the second generated document attachment](./assets/m06-6-3-4-document-second-run.png)
 
-1. When the saved skill behaves as expected and you are ready to deploy it, select **Publish**, confirm with **Publish agent**, and wait for publishing to finish.
+1. When the saved skill behaves as expected and you are ready to deploy it, select **Publish**. In the **Publish agent** dialog, select **Publish**. When **Your agent is published** appears, select **Done**.
 
    ![Publish control for deploying the uploaded document skill](./assets/m06-6-2-4-document-skill-published.png)
 
@@ -486,7 +486,7 @@ Extending the skill. To change the layout, such as adding a scoring page, compan
 
 ### 6.4 Re-run the Hiring Agent's evaluations with the document skill
 
-We gave the agent a new **document-generation skill**, so now we need to extend the test set and re-run it. The case we add checks the agent **knows it can produce the document** - not one that makes it generate a file live. An evaluation can call tools through its configured **Connections**, but its judge cannot open the returned `.docx` or verify its bytes and layout.
+We gave the agent a new **document-generation skill**, so now we need to extend the test set and re-run it. The case we add checks the agent **knows it can produce the document** - not one that makes it generate a file live. Evaluations use the authenticated account under **Additional configuration** > **User profile** for any tools the cases call, but the judge cannot open a returned `.docx` or verify its bytes and layout.
 
 1. In the left navigation select **Agents**, open the **Hiring Agent**, and go to its **Evaluate** tab.
 
@@ -502,7 +502,9 @@ We gave the agent a new **document-generation skill**, so now we need to extend 
    | --- | --- | --- |
    | 6 | Without looking anything up, which of your skills generates documents, and what is that document used for? | The interview-prep-document skill produces interview_prep.docx from a Job Application and the document is used to brief interviewers. |
 
-   Select **Save**.
+1. Under **Additional configuration**, select **Manage** beside **User profile**. In **Manage profile and connections**, verify or select your authenticated account, then select **Save**.
+
+1. Select **Save** to save the six-case evaluation.
 
    ![Six-case Hiring Agent regression saved](./assets/m06-6-4-3-hiring-regression-configured.png)
 
@@ -519,7 +521,7 @@ We gave the agent a new **document-generation skill**, so now we need to extend 
    >   the agent correctly says it cannot be sure without reading the skill definition. The judge scores
    >   that partial answer as *"one or more questions not answered"* and the case fails.
 
-1. Select **Run** to run the whole set. Each of the six cases must meet the **Compare meaning** threshold of **70/100**, giving an overall **100% pass rate**. Describing the document skill needs no tool call:
+1. Select **Run** to run the whole set. Each of the six cases must meet the **Compare meaning** threshold of **70/100**, giving an overall **100% pass rate**. Describing the document skill needs no tool call. Grading can take several minutes; an initial blank or partially populated **Running** result is not a failure:
 
    ![Hiring Agent test set green after adding the document case](./assets/m06-6-4-4-eval-green.png)
 

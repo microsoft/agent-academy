@@ -234,19 +234,19 @@ To keep the hiring system maintainable, we need to build it as a small set of **
      candidates.
 
    ## File handling
-   - Supported resume files are PDF, PNG, JPG/JPEG, and DOCX. Chat uploads are
-     limited to about 15 MB.
+   - Supported resume files are PDF, PNG, JPG/JPEG, and DOCX. Resume files must
+     be under 10 MB.
    - Run these pre-flight checks FIRST, before you open, parse, convert, or OCR
      the file. Use the
      attachment's file name, extension, and reported size:
      1. Type check: the extension must be .pdf, .png, .jpg, .jpeg, or .docx.
-     2. Size check: the reported size must be under about 15 MB.
+     2. Size check: the reported size must be under 10 MB.
    - If either pre-flight check fails, STOP immediately. Do not attempt to read
      the file and do not retry. Reply with one short message that states the
      file name, which check failed (type or size), the supported types, and the
      size limit, then ask for a re-upload. For example: "I can't process
      scan.zip - .zip is not a supported type. Please re-upload a PDF, PNG, JPG,
-     or DOCX under 15 MB."
+     or DOCX under 10 MB."
    - Only when both checks pass, read the file. If it still cannot be read after
      one attempt, STOP and ask for a re-upload. Never create a record from an
      unreadable file.
