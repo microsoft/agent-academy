@@ -18,7 +18,7 @@ products: [copilot-studio, dataverse, teams, microsoft-365-copilot]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-11-18
+last-edited-date: 2026-12-18
 ---
 
 # 🚨 Mission 11: Evaluate, Publish, and Monitor Your Agent {#mission-11-evaluate-publish-and-monitor-your-agent}
@@ -27,13 +27,13 @@ last-edited-date: 2026-11-18
 
 ## 🎯 Mission Brief {#mission-brief}
 
-Welcome back, Operative. In this mission you'll run the evaluation sets you've been accumulating since Mission 02, stamp a version into the agent's greeting, publish it to **Microsoft 365 Copilot** and **Teams**, share it with the right people, test the whole system the way a recruiter will actually use it, and then open **Monitor** to read back the sessions those real users produced.
+Welcome back, Operative. In this mission you'll run the evaluation sets you've been accumulating since Mission 02, stamp a version into the agent's greeting, publish it to **Microsoft 365 Copilot** and **Teams**, share it with the right people, test the whole system the way a recruiter will actually use it, and then open **Monitor** to review production metrics and activity as it becomes available.
 
 ## 🔎 Objectives {#objectives}
 
 In this mission, you'll learn:
 
-1. How to verify the **Maker** connection used by a Dataverse evaluation case
+1. How to verify the evaluation user profile before running tool-enabled cases
 1. How to version an agent and verify which release a **published channel** is serving
 1. How to publish an agent to **Microsoft 365 Copilot** and **Teams**, and share it
 1. How **Evaluate** before release and **Monitor** after it answer different questions
@@ -113,21 +113,17 @@ The previous missions established three evaluation lineages. Run all three befor
 
 1. Open the **Hiring Agent**, go to **Evaluate**, and open **Hiring Agent baseline**. Confirm it contains six cases and its saved configuration is **Single response**, **Compare meaning**, and **70/100**.
 
-   ![Hiring Agent baseline configuration with six test cases](./assets/m11-11-1-1-build-26-evaluate-landing.png)
+   ![Six Hiring Agent baseline cases passing Compare meaning](./assets/m11-11-1-1-build-26-evaluate-landing.png)
 
-1. Under **Connections**, confirm the Hiring Agent evaluation binds its **Microsoft Dataverse** tool to the Dataverse connection configured in Mission 02. The screenshot shows that connection as **Agent Academy Dataverse MCP**, but your connection's display name may differ. Run all six cases, and investigate any **failed test** before continuing.
+1. Under **Additional configuration**, beside **User profile**, select **Manage**. In **Manage profile and connections**, verify or select the authenticated course account, then select **Save**. No separate tool list appears for this baseline. Run all six cases, and investigate any **failed test** before continuing.
 
 1. Open the **Interview Agent** and review **Interview Agent baseline**. It should contain the four specialist cases from Mission 03 and the scheduling case from Mission 10. Confirm the saved configuration is **Single response**, **Compare meaning**, and **Pass score: 70/100**.
 
-   ![Interview Agent baseline containing five saved cases](./assets/m11-11-1-3-self-knowledge-cases.png)
+1. Under **Additional configuration**, beside **User profile**, select **Manage**. Verify or select the authenticated course account in **Manage profile and connections**, then select **Save**. No separate tool connections appear for this baseline.
 
-1. Under **Connections**, select **Connect 1 tool** or **1 tool connected**, then verify **Work IQ MCP** uses the connected course account. Select **Save**.
-
-   ![Manage connections with Work IQ MCP connected](./assets/m11-11-1-5-evaluation-profile-connected.png)
+   ![Manage profile and connections with the authenticated evaluation user](./assets/m11-11-1-5-evaluation-profile-connected.png)
 
 1. Select **Run**. Wait for the cases to progress from 0/5 to 5/5 - one set runs at a time, and each case takes a minute or two. When the run finishes, confirm **All (5)** and **Pass (5)** in **Results**, then review the duration, data type, and who ran it.
-
-   ![Five Interview Agent baseline cases passing Compare meaning](./assets/m11-11-1-6-self-knowledge-run.png)
 
 1. Open **Interview Agent - AI Safety Evals**, confirm it contains eleven cases with the same Compare meaning configuration and the same connected **Work IQ MCP** tool binding, and run it.
 
@@ -149,12 +145,12 @@ A tool case is different. It runs against a real system, as a real identity, ove
 
 | Tool | Reason |
 | --- | --- |
-| **Which identity runs it** | Check the tool's authentication mode and connection owner. Work IQ uses its user connection under **Connections**; the Interview Agent's Dataverse tool uses its installed **Maker** connection |
+| **Which identity runs it** | Check the tool's authentication mode and connection owner. Work IQ uses the evaluation user profile; the Interview Agent's Dataverse tool uses its configured **Shared account** connection |
 | **Which records it reads** | Name the exact rows and the state you expect them in. A case that reads "the first job role" breaks the day someone adds one |
 | **Whether it writes** | A read is repeatable without changing records. A write needs synthetic data, a unique key so re-runs don't collide, and a cleanup step you have actually tested |
 | **What counts as evidence** | A green judge score says the *answer* looked good. It doesn't say which tool ran, or whether one ran at all |
 
-The case below is read-only, against a sample row from Mission 01 that nothing in the course changes. It exercises the Interview Agent's Dataverse **Maker** connection, not the Work IQ user connection.
+The case below is read-only, against a sample row from Mission 01 that nothing in the course changes. It exercises the Interview Agent's Dataverse **Shared account** connection, not the Work IQ user profile.
 
 1. Open **Hiring Hub** (see [Mission 01](../01-get-started/index.md#lab-01-set-up-the-hiring-hub) if you need the route), go to **Job Roles**, and confirm **J1001** is still **Power BI Analyst** and **Active**. If your data differs, pick another stable row and adjust the Question and Expected response to match.
 
@@ -168,9 +164,9 @@ The case below is read-only, against a sample row from Mission 01 that nothing i
 
    ![Saved Dataverse question and expected J1001 response](./assets/m11-11-2-2-mcp-test-set-config.png)
 
-1. Under **Connections**, select **Connect 1 tool** or **1 tool connected**, and keep **Work IQ MCP** on the connected course account. The installed **Microsoft Dataverse MCP Server** uses its separate **Maker** connection and read-only actions.
+1. Under **Additional configuration**, beside **User profile**, select **Manage**. Verify the authenticated course account, then select **Save**. No separate tool connections appear here. The installed **Microsoft Dataverse MCP Server** uses its configured **Shared account** connection and read-only actions.
 
-   ![Single Work IQ connection in the evaluation settings](./assets/m11-11-2-3-mcp-profile-connected.png)
+   ![Authenticated user selected for the tool-enabled evaluation](./assets/m11-11-2-3-mcp-profile-connected.png)
 
 1. **Save** the six-case set and select **Run**. Each case must meet the **Compare meaning** threshold of **70/100**, giving an overall **100% pass rate**.
 
@@ -186,9 +182,7 @@ Once the agent is installed from a store card, the person using it has whatever 
 
 1. In the left navigation select **Agents**, open the **Hiring Agent**, and on the command bar select the **…** menu, then **Settings**.
 
-    ![Hiring Agent command menu with Settings open](./assets/m11-11-3-1-settings-menu.png)
-
-1. Select **Greeting and prompts**. Replace the greeting with the text below, and add `What version are you?` as a **suggested prompt** so the question is one click away in Microsoft 365 Copilot.
+1. Select **Greeting & prompts**. Replace the greeting with the text below, and add `What version are you?` as a **suggested prompt** so the question is one click away in Microsoft 365 Copilot.
 
    ```text
    👋 Hi! You're chatting with the Hiring Agent - version 1.0.0. I file
@@ -271,65 +265,27 @@ Once the agent is installed from a store card, the person using it has whatever 
 
 ### 11.4 Publish to Microsoft 365 Copilot and Teams
 
-The **Hiring Agent** is already published - you published it in Mission 06 so its skills would run, and again in Missions 07 to 09 so the workflow could call it. But publishing only makes the current draft live for connected agents, workflows and skills. Nobody outside Copilot Studio can reach it yet. Adding a **channel** or **chat trigger** makes it available to users.
+The **Hiring Agent** is already published - you published it in Mission 06 so its skills would run, and again in Missions 07 to 09 so the workflow could call it. But publishing only makes the current draft live for connected agents, workflows and skills. Nobody outside Copilot Studio can reach it yet. Adding **chat triggers** makes it available to users.
 
-In the left navigation, select **Agents** and open the **Hiring Agent**. On **Build**, your agent will show either **Triggers** or **Channels**. The instructions below differ slightly depending on which you see. Follow the matching section, then continue with **Publish and open the agent**.
-
-#### If you see Triggers
+In the left navigation, select **Agents**, open the **Hiring Agent**, and stay on **Build**.
 
 1. Select **Add trigger** > **Copilot** > **Chat with the agent**. Chat destinations appear alongside **Recurrence** and event connectors.
 
-   ![Copilot and Teams providers in trigger picker](./assets/m11-triggers-picker.png)
-
 1. Review **About info** and select **Add trigger**.
-
-   ![Add the Hiring Agent Copilot chat trigger](./assets/m11-triggers-add-copilot.png)
 
 1. Repeat with **Add trigger** > **Microsoft Teams** > **Chat with the agent** > **Add trigger**. Do not select **New channel message** or an **@mentioned** event.
 
-   ![Add the Hiring Agent Teams chat trigger](./assets/m11-triggers-add-teams.png)
-
 1. Confirm both chat triggers are present. They both read **Chat with the agent**; distinguish them by their Copilot and Teams icons.
 
-#### If you see Channels
-
-1. Select **Add channel**. The picker offers **Teams + Microsoft 365**, **Demo website** and **App**.
-
-   ![The Add a channel dialog listing the available channels](./assets/m11-11-4-2-channel-picker.png)
-
-1. Select **Teams + Microsoft 365** and confirm with **Add channel**.
-
-   ![Teams and Microsoft 365 Add channel confirmation](./assets/m11-11-4-3-channel-confirmation.png)
-
-1. The **Microsoft 365 and Microsoft Teams** dialog has four tabs: **Availability**, **About info**, **Use and share** and **App manifest**.
-
-   ![Published agent channel details dialog](./assets/m11-11-4-4-channel-details.png)
-
-1. Select **Availability** and choose **Microsoft Copilot and Microsoft Teams**. Read the warning that **this setting cannot be changed after publishing**.
-
-   ![Teams and Microsoft 365 publication and Copilot availability enabled](./assets/m11-11-4-5-channel-prepared.png)
-
-1. Select **About info** and review the **Short description**, **Long description**, **Developer name**, **Website**, and **Terms of use** fields. Review the Copilot disclaimer if shown.
-
-   ![About info for the Agent Store listing](./assets/m11-11-4-6-about-info.png)
-
-1. Select **Save** to apply the channel settings.
+   ![Copilot and Teams chat triggers added to the Hiring Agent](./assets/m11-triggers-added.png)
 
 #### Publish and open the agent
 
-1. Close any open configuration dialog, then select **Publish** > **Publish agent** and wait for publication to finish.
+1. Close any open configuration dialog, then select **Publish**. Review the Copilot and Teams triggers in the side panel, then select **Publish agent**. When **Your update was published** appears, use the direct host links or close the panel.
 
-1. If you see **Triggers**, open the **Microsoft Teams** chat trigger and select **Use and share**. If the tab is disabled, wait for publication to finish.
+   ![Published Hiring Agent update with Copilot and Teams launch links](./assets/m11-published-trigger-dialog.png)
 
-   ![Teams trigger with its published Teams link](./assets/m11-triggers-teams-link.png)
-
-1. If you see **Channels**, open **Teams + Microsoft 365** and select **Use and share**.
-
-   ![The Use and share tab offering both host links](./assets/m11-11-4-7-channel-enabled.png)
-
-1. Select **View in Microsoft Teams**. Teams opens the agent's store card with the supported client and a link to the requested permissions. The action reads **Open** if you already installed this version during an earlier run.
-
-   ![The Hiring Agent store card in Teams](./assets/m11-11-4-8-teams-agent-details.png)
+1. Select **View in Microsoft Teams** in the publication panel. You can also reopen the **Microsoft Teams** chat trigger, select **Use and share**, and use the same link. Teams opens the agent's store card with the supported client and a link to the requested permissions. The action reads **Open** if you already installed this version during an earlier run.
 
 1. Select **Add**. Teams installs the agent for **you only** and opens it as its own chat. If the action reads **Open**, select it to return to the installed agent's chat.
 
@@ -344,17 +300,9 @@ In the left navigation, select **Agents** and open the **Hiring Agent**. On **Bu
 
    ![The published agent answering from Dataverse in Teams](./assets/m11-11-4-10-teams-first-reply.png)
 
-1. If you see **Triggers** in Copilot Studio, open the **Copilot** chat trigger and select **Use and share**.
+1. Select **View in Microsoft Copilot** in the publication panel. You can also reopen the **Copilot** chat trigger, select **Use and share**, and use its separate link. If an **Agent Store** card opens, review the app **version** and requested permissions, then select **Add** or **Open**.
 
-   ![Copilot trigger with its separate Copilot link](./assets/m11-triggers-copilot-link.png)
-
-1. If you see **Channels**, open **Teams + Microsoft 365** and select **Use and share**.
-
-   ![The combined channel offering Teams and Copilot links](./assets/m11-11-4-7-channel-enabled.png)
-
-1. Select **View in Microsoft Copilot** to open the **Hiring Agent** in **Microsoft 365 Copilot**. If an **Agent Store** card opens, review the app **version** and requested permissions, then select **Add** or **Open**.
-
-   ![The Hiring Agent open in Microsoft 365 Copilot](./assets/m11-11-4-11-agent-store-add.png)
+   ![The Hiring Agent store card in Microsoft 365 Copilot](./assets/m11-11-4-11-agent-store-add.png)
 
 **If Teams tries to open the desktop app.** The **View in Microsoft Teams** link goes through a launcher that offers to open the Teams desktop client.
 Choose **Use the web app instead** if you want to stay in the browser - the agent behaves identically
@@ -373,23 +321,27 @@ Sharing with a colleague or group is optional for this lab. You can keep access 
 
 1. On the **Hiring Agent** toolbar, select **Share** to open **Share Hiring Agent**.
 
-   ![Share Hiring Agent access dialog](./assets/m11-11-5-1-share-dialog-open.png)
-
 1. Optionally, in **Add a name, group, or email**, type a colleague or security group and select them from the directory. In **Add people**, keep **Can use** selected, then select **Share**. You (the **Owner**) are already listed.
 
 1. Keep **Org-wide sharing for use access** turned off to limit access to the owner and invited people. Turning it on lets anyone in the organization use the agent.
 
    ![Organization-wide use access turned off](./assets/m11-11-5-3-share-roles.png)
 
-1. Use **Copy sharing link** if you need an install link, then close the dialog. A link only works for users who **already have access**.
+   > [!WARNING] Review the Interview Agent's Shared account before broad sharing
+   > The connected Interview Agent reads Dataverse through the **Shared account** configured in
+   > [Mission 03](../03-connected-agent/index.md#lab-03-build-and-connect-the-specialist).
+   > Anyone who can use the Hiring Agent can ask the specialist to read records allowed by that
+   > account's Dataverse permissions. Before inviting a group or enabling organization-wide access,
+   > restrict the shared account's security roles, team memberships, shared records, and column
+   > security profiles to the intended hiring data.
 
-   ![The sharing list with only the owner granted access](./assets/m11-11-5-4-sharing-saved.png)
+1. Use **Copy sharing link** if you need an install link, then close the dialog. A link only works for users who **already have access**.
 
 ### 11.6 End-to-end test from Microsoft 365 Copilot
 
 Now pretend that we are shipping a second release, then run the main hiring chain from the surface a hiring manager would use.
 
-1. On the Hiring Agent's **Build** tab select **Settings**, then **Greeting and prompts**, and change only the version number in the greeting from **1.0.0** to **1.1.0**. Make the same change under *Release identification* in **Instructions**, leaving all other instructions unchanged. Select **Save**, then **Publish**.
+1. On the Hiring Agent's **Build** tab select **Settings**, then **Greeting & prompts**, and change only the version number in the greeting from **1.0.0** to **1.1.0**. Make the same change under *Release identification* in **Instructions**, leaving all other instructions unchanged. Select **Save**, then **Publish**.
 
 1. Open the **Hiring Agent** in **Microsoft 365 Copilot** and select the **What version are you?** starter you added in Lab 11.3:
 
@@ -398,6 +350,8 @@ Now pretend that we are shipping a second release, then run the main hiring chai
    ```
 
    It should answer **1.1.0**. If it still says **1.0.0**, wait for publishing to finish and ask again in a **new** chat.
+
+   ![Published Hiring Agent reporting version 1.1.0 in Microsoft 365 Copilot](./assets/m11-copilot-v110.png)
 
 1. **Attach Taylor's resume**, `TAYLOR TESTPERSON (FICTITIOUS).pdf`, from the sample resumes you downloaded in [Mission 05](../05-intake-matching-applications/index.md).
 
@@ -411,35 +365,60 @@ Now pretend that we are shipping a second release, then run the main hiring chai
 
    Keep the same conversation for the following prompts. Retain the Candidate and Resume numbers so you can verify the saved lookups in Hiring Hub.
 
+   ![Published resume intake reporting the Candidate and Resume numbers](./assets/m11-copilot-file-candidate.png)
+
+   > [!NOTE] Verify how the starter schema stored the upload
+   > The published Microsoft 365 Copilot channel can normalize the uploaded filename. If the
+   > Resume table in your imported solution does not expose a file or attachment column to the
+   > agent, the intake skill reports that limitation and stores the extracted resume text in
+   > **Summary** instead. Continue with the reported Resume number, and verify that row before
+   > matching.
+
 1. Ask for the weighted match in a separate turn:
 
    ```text
    Match the candidate and resume you just filed to the best open role.
    ```
 
-1. Review the recommendation, then explicitly confirm the matched role before creating a Job Application:
+1. Review the recommendation and record the actual best-match role number. The weighted result depends on the resume evidence and current Evaluation Criteria, so do not assume a specific role wins.
 
    ```text
-   I confirm job role J1004. Create the application for the candidate and resume
-   you just filed. If this candidate already has an application for J1004, I
+   I confirm job role J####. Create the application for the candidate and resume
+   you just filed. If this candidate already has an application for J####, I
    confirm updating that application's Resume lookup to the resume you just
-   filed. Reuse its Application Number and do not create a duplicate. Verify the
-   saved Candidate, Resume, and Job Role links before reporting the Application
-   Number.
+   filed. Reuse its Application Number and do not create a duplicate. Verify
+   the saved Candidate, Resume, and Job Role links before reporting the
+   Application Number.
    ```
+
+   Replace both `J####` placeholders with the role number the agent recommended. In the production test, Taylor scored **J1000 Power Automate Specialist** at 90%, narrowly above J1004 at 89.5%.
 
 1. Confirm that the agent reports the Job Application number (A#####). A candidate used in an earlier mission may already have an application for this role. In the **Hiring Hub**, open the reported application and check that its **Candidate**, **Resume**, and **Job Role** lookups match the numbers confirmed above. The **Resume** must be the one returned by this intake before we generate the document.
 
-1. Now ask for the interview preparation, so the connected agent and the document skill work from a completed application:
+   ![Hiring Hub application with Candidate, Resume, and Job Role lookups](./assets/m11-a01005-application.png)
+
+1. Ask the connected Interview Agent for tailored questions from the completed application:
 
    ```text
-   Now prepare interview questions for that role and generate the interview-prep
-   document.
+   For application A#####, ask the connected Interview Agent to generate
+   tailored interview questions using the live candidate, resume, job role, and
+   evaluation criteria.
    ```
 
-1. Watch the **connected Interview Agent** prepare questions and the **Python document skill** return the **`.docx`**.
+   Replace `A#####` with the reported Application number.
 
-1. Verify in the **Hiring Hub** app that the Candidate, Resume, and Job Application rows remain linked, and check that the downloaded document names the reported application and uses the current resume.
+1. In a separate turn, invoke the document skill:
+
+   ```text
+   Create the interview prep document for application A##### using the tailored
+   questions you just generated.
+   ```
+
+1. Watch the **Python document skill** return **interview_prep.docx**, then download it.
+
+   ![Published agent returning the interview prep document](./assets/m11-copilot-e2e-docx.png)
+
+1. Verify in the **Hiring Hub** app that the Candidate, Resume, and Job Application rows remain linked. Open the downloaded document and confirm it names the reported Application, Candidate, Resume, and Job Role.
 
 1. Email the monitored mailbox a resume and confirm the **autonomous intake workflow** files a row and posts the **Teams card**. Open the workflow's **Activity** tab and select the newest run to inspect it node by node.
 
@@ -451,13 +430,13 @@ Use **Evaluate** to compare saved cases before release. Use **Monitor** to inspe
 
 1. On the **Hiring Agent**, open **Monitor**.
 
-1. Read the **Overview** cards for the selected time range: **Total sessions**, **Total users**, **Avg duration**, and **Success rate**. Preview conversations do not appear here.
+1. Read the **Overview** cards for the selected time range. Current cards include **Conversations**, **Autonomous runs**, **Total daily users**, **Avg duration**, **Success rate**, and **Total credits used**. Preview conversations do not appear here.
 
    ![Monitor overview and Sessions list](./assets/m11-11-7-1-monitor-published-activity.png)
 
 1. Review additional run, reaction and credit metrics when available.
 
-1. Set the **Time range**, choose the **Started by** filter when available, and select **See all** to inspect the available sessions. New activity can take up to 30 minutes to appear. If sessions are available, select **Download Sessions**, choose the UTC date range containing the conversation, then filter **ChatTranscript** by a reported record number (R#####, C#####, or A#####), or use **SessionId** to identify it.
+1. Set the **Time range**, choose the **Started by** filter when available, and select **See all** or **View activity history** to inspect available activity. New published conversations can take 30 minutes or longer to appear. If a session export is available, choose the UTC date range containing the conversation, then filter **ChatTranscript** by a reported record number (R#####, C#####, or A#####), or use **SessionId** to identify it.
 
 ## ✅ Mission Complete {#mission-complete}
 
@@ -467,15 +446,15 @@ You can now:
 
 ✅ **Regression testing**: You re-ran all three evaluation sets and read the results properly.
 
-✅ **Identity-aware evaluation**: You verified a Dataverse tool case using the Interview Agent's **Maker** connection.
+✅ **Identity-aware evaluation**: You verified a Dataverse tool case using the Interview Agent's **Shared account** connection.
 
 ✅ **A traceable release**: You stamped version 1.0.0 into the greeting and instructions, then published version 1.1.0.
 
 ✅ **Release**: You published to **Microsoft 365 Copilot** and **Teams**, and shared the agent deliberately.
 
-✅ **Post-release observability**: You read real published sessions in **Monitor**.
+✅ **Post-release observability**: You reviewed production metrics in **Monitor** and know where delayed published activity appears.
 
-⏭️ [Move to **Securing Your Operative Badge**](../course-completion-badges-operative/index.md) to complete the Operative path.
+⏭️ [Review the **Operative badge requirements**](../course-completion-badges-operative/index.md) and submit the separate validation form.
 
 ## 📚 Tactical Resources {#tactical-resources}
 
