@@ -18,7 +18,7 @@ products: [copilot-studio, dataverse, outlook]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-08-12
+last-edited-date: 2026-12-17
 ---
 
 # 🚨 Mission 07: Automate Resume Intake with a Workflow {#mission-07-automate-resume-intake-with-a-workflow}
@@ -85,13 +85,13 @@ Every workflow starts with exactly **one trigger** that decides *when* it runs -
 | **Recurrence** | On a schedule | Periodic jobs - a nightly digest, a weekly cleanup |
 | **Connector event** (e.g. Outlook *When a new email arrives*) | An external system raises an event | **Reacting to the outside world** - this mission's pattern |
 | **When an HTTP request is received** | Something calls the workflow's URL | Wiring up a webhook or a custom caller |
-| **When an agent calls the workflow** | An agent invokes it as a **tool** | Letting the Hiring Agent kick off the automation on demand |
+| **When called by an agent** | An agent invokes it as a **tool** | Letting the Hiring Agent kick off the automation on demand |
 
 This mission uses a **Connector event** trigger - *When a new email arrives* - so a resume emailed to the recruitment mailbox files itself with no one watching.
 
 ### Classify - the AI router {#classify}
 
-**Classify** is a lightweight AI **router**. It only *sorts* text into the named **categories** you define, drawing one branch per category on the canvas plus an automatic **Other**. It has no tools, knowledge, or memory - it just decides **which branch** to take. You use it in Lab 7.2.
+**Classify** is a lightweight AI **router**. It only *sorts* text into the named **categories** you define, drawing one branch per category on the canvas plus an automatic **Else**. It has no tools, knowledge, or memory - it just decides **which branch** to take. You use it in Lab 7.2.
 
 Classify's language-model decision is probabilistic: the same message can receive a different category across runs or models. Clear category descriptions and representative test messages help you assess routing quality; passing a few samples does not guarantee every future classification. Once a category is returned, the workflow follows the configured branch.
 
@@ -162,7 +162,7 @@ flowchart TB
   CL{"Sort the email<br/>Classify"}
   IG(["left empty - the email is<br/>read and then ignored"])
   T --> CL
-  CL -- "OutOfOffice · Junk · Other" --> IG
+  CL -- "OutOfOffice · Junk · Else" --> IG
   CL -- "Application" --> SCOPE
 
   subgraph SCOPE["Process application · Scope"]
@@ -193,21 +193,21 @@ Next we are going to create the workflow itself and point it at the recruitment 
 
    ![Workflow name field containing Autonomous Resume Intake](./assets/m07-7-1-3-name-the-workflow.png)
 
-1. Select the **Start** node to open its panel on the right, then select the **Trigger type** box - it currently reads **Manual**. A list of five trigger types opens: **Manual**, **Recurrence**, **Connector**, **When a HTTP request is received**, and **When an agent calls the workflow**. Select **Connector**.
+1. Select the **Start** node to open its panel on the right, then select the **Trigger type** box - it currently reads **Manual**. A list of five trigger types opens: **Manual**, **Recurrence**, **Connector**, **When a HTTP request is received**, and **When called by an agent**. Select **Connector**.
 
    ![The five trigger types listed with Connector highlighted](./assets/m07-7-1-4-trigger-type-list.png)
 
-1. A **Select a trigger** dialog opens. In its **Search** box, type `Office 365 Outlook`.
+1. The **Select a trigger** picker opens over the canvas. In its **Search** box, type `Office 365 Outlook`.
 
    The **Office 365 Outlook** group previews four triggers, but that preview set can change between openings.
 
-   ![Select a trigger dialog searched for Office 365 Outlook](./assets/m07-7-1-5-trigger-search-outlook.png)
+   ![Select a trigger picker searched for Office 365 Outlook](./assets/m07-7-1-5-trigger-search-outlook.png)
 
-1. Under the **Office 365 Outlook** heading, select **See all triggers**. The dialog switches to the connector's own page and lists all **eight** Office 365 Outlook triggers in a stable list. Select **When a new email arrives** - not *When a new email arrives in a shared mailbox*, which needs a separate shared mailbox and its own permissions. This one watches the mailbox of the account you connect with, which we will use to receive resumes into for this mission.
+1. Under the **Office 365 Outlook** heading, select **See all triggers**. The picker switches to the connector's own page and lists all **eight** Office 365 Outlook triggers. Select **When a new email arrives** - not *When a new email arrives in a shared mailbox*, which needs a separate shared mailbox and its own permissions. This one watches the mailbox of the account you connect with, which we will use to receive resumes into for this mission.
 
    ![All eight Office 365 Outlook triggers listed](./assets/m07-7-1-6-see-all-triggers.png)
 
-1. The dialog closes and the trigger's own panel opens. The **Start** node is now the **When a new email arrives** trigger, carrying a *Needs setup* badge until you finish configuring it.
+1. The picker closes and the trigger's own panel opens. The **Start** node is now the **When a new email arrives** trigger, carrying a *Needs setup* badge until you finish configuring it.
 
    ![Panel naming the Outlook new email trigger](./assets/m07-7-1-7-trigger-selected.png)
 
@@ -228,11 +228,7 @@ Next we are going to create the workflow itself and point it at the recruitment 
 
    ![Outlook email trigger configured with attachment filters](./assets/m07-7-1-9-trigger-configured.png)
 
-1. On the command bar select **Save** - it is the **disk icon**, not a text button.
-
-   The Start node is now titled *When a new email arrives* and the *Needs setup* badge has gone.
-
-   ![Configured Outlook trigger ready to save](./assets/m07-7-1-10-workflow-saved.png)
+1. Close the trigger panel or continue to the next node. Workflow edits persist automatically; there is no separate **Save** command to select. Confirm the Start node is titled *When a new email arrives*, its *Needs setup* badge has gone, and **Publish** is available.
 
 ### 7.2 Screen the inbox with Classify
 
@@ -240,15 +236,9 @@ A monitored mailbox receives more than applications: **out-of-office auto-replie
 
 Let's add that node and teach it the three kinds of mail this inbox receives.
 
-1. On the canvas, select the **+** immediately after the *When a new email arrives* node. The **Add** dialog opens on its **Actions** group.
+1. Select the *When a new email arrives* node, then select **Classify** in the persistent **Add** panel on the left. Selecting the trigger first places the new node immediately after it.
 
-   ![Add a step control below the email trigger](./assets/m07-7-2-1-plus-after-trigger.png)
-
-1. In the **Add** dialog's search box, type `Classify`. Many third-party connectors ship an action with *Classify* in its name, so the results are crowded. The one you want is the **first** result, listed on its own under the **Other** heading with a purple tag icon and no connector name beneath it. Select it.
-
-   The node is inserted with a *Needs setup* badge and three empty branches beneath it - **Category 1**, **Category 2** and **Other**.
-
-   ![Add dialog search results for Classify](./assets/m07-7-2-2-add-dialog-classify.png)
+   The node is inserted with a *Needs setup* badge and three empty branches beneath it - **Category 1**, **Category 2** and **Else**.
 
 1. Rename the node to `Sort the email` - select the node's name at the top of its panel, type the new name and press **Enter**.
 
@@ -276,17 +266,17 @@ Let's add that node and teach it the three kinds of mail this inbox receives.
 
    | Category name | Describe what belongs in this category… |
    | --- | --- |
-   | `Application` | `A genuine job application in which a candidate asks to be considered for a role and provides a resume. This includes applications forwarded by a recruiter on behalf of one or more candidates. Do not choose this category for automatic replies, even when the subject contains Application. Do not choose it when the sender says they are not applying, asks a general question about the recruitment process, or sends a speculative or sample document rather than applying for a role - those belong in Other, even when the subject contains Application and a file is attached.` |
+   | `Application` | `A genuine job application in which a candidate asks to be considered for a role and provides a resume. This includes applications forwarded by a recruiter on behalf of one or more candidates. Do not choose this category for automatic replies, even when the subject contains Application. Do not choose it when the sender says they are not applying, asks a general question about the recruitment process, or sends a speculative or sample document rather than applying for a role - leave those unmatched so they follow the Else branch, even when the subject contains Application and a file is attached.` |
    | `OutOfOffice` | `An automatic reply, vacation notice, absence notification, or out-of-office message. Choose this whenever the body says the sender is away or the subject says automatic reply, even when Application appears elsewhere.` |
    | `Junk` | `Marketing, newsletters, promotions, spam, or content unrelated to hiring. Choose this instead of Application when promotional wording appears, even when the subject contains Application.` |
 
-   Select **Expand to full screen** in the panel's upper-right corner before checking the finished categories. Full screen is worth using for any node with a lot to configure - it gives every box room to show its whole value instead of clipping it - and the rest of this mission uses it wherever a node offers it. The panel then lists three named categories, and the note underneath explains that a *Default* category is created automatically for inputs that match none of them - that is the **Other** branch on the canvas.
+   Select **Expand to full screen** in the panel's upper-right corner before checking the finished categories. Full screen is worth using for any node with a lot to configure - it gives every box room to show its whole value instead of clipping it - and the rest of this mission uses it wherever a node offers it. The panel then lists three named categories, and the note underneath explains that a *Default* category is created automatically for inputs that match none of them - that is the **Else** branch on the canvas.
 
    ![The three named categories and their routing descriptions](./assets/m07-7-2-6-classify-categories.png)
 
-1. Collapse the full screen view, then on the command bar select **Save**. The canvas branch labels change from *Category 1/2/3* to **Application**, **OutOfOffice** and **Junk**, with **Other** still last.
+1. Collapse the full screen view. The changes persist automatically, and the canvas branch labels change from *Category 1/2/3* to **Application**, **OutOfOffice** and **Junk**, with **Else** still last.
 
-   ![Configured Classify node ready to save](./assets/m07-7-2-7-save-classify.png)
+   ![Configured Classify node with its four branches](./assets/m07-7-2-7-save-classify.png)
 
 1. Wherever a node can be run on its own, test it there rather than waiting for a whole run. Open the **Sort the email** node again and select the **Run node** tab, next to **Configure**. It executes just the node you have selected against sample values you type in, so you get an answer in seconds instead of publishing the workflow and emailing the mailbox.
 
@@ -329,19 +319,17 @@ The **Sort the email** node now sorts the mail, but every branch is empty. Next 
 
    ![Add a step control on the Application branch](./assets/m07-7-3-1-application-branch-plus.png)
 
-1. In the **Add** dialog, leave the search box empty, scroll the **Actions** group past **If/Else**, **Switch** and **Loop**, and select **Scope**. If you would rather search than scroll, type `scope` and select the entry listed on its own under **Other**.
+1. In the **Add** picker, leave the search box empty, scroll the **Actions** group past **If/Else**, **Switch** and **Loop**, and select **Scope**. If you would rather search than scroll, type `scope` and select the standalone **Scope** result.
 
    A dashed container appears on the **Application** branch. A Scope succeeds or fails as one unit, so if any action inside it fails, the whole Scope is marked failed. [Mission 09](../09-human-oversight/index.md) builds its error handling on exactly that.
 
    ![Add dialog search results for Scope](./assets/m07-7-3-2-add-dialog-scope.png)
 
-1. At the top of the Scope's panel, select the name **Scope** - it turns into an editable box - and change it to `Process application`. Press **Enter**. Leave the **OutOfOffice** and **Junk** branches empty, so those emails are read and then ignored, and leave **Other** empty for now - we will be attaching the human step to it in [Mission 09](../09-human-oversight/index.md).
+1. At the top of the Scope's panel, select the name **Scope** - it turns into an editable box - and change it to `Process application`. Press **Enter**. Leave the **OutOfOffice** and **Junk** branches empty, so those emails are read and then ignored, and leave **Else** empty for now - we will be attaching the human step to it in [Mission 09](../09-human-oversight/index.md).
 
    ![Scope panel renamed to Process application](./assets/m07-7-3-3-scope-named.png)
 
-1. On the command bar select **Save**.
-
-   The **Sort the email** node now shows four branches, and only **Application** carries the still-empty **Process application** box.
+1. Close the panel. The change persists automatically. The **Sort the email** node now shows four branches, and only **Application** carries the still-empty **Process application** box.
 
    ![Empty Process application scope on Application branch](./assets/m07-7-3-4-application-branch-scope.png)
 
@@ -390,9 +378,7 @@ Next we are going to build that guard and a loop for each attachment. The attach
 
    ![Attachment loop renamed to For each attachment](./assets/m07-7-4-5-loop-renamed.png)
 
-1. On the command bar select **Save**.
-
-   **Process application** now holds the **For each attachment** loop, and inside that the **Is it a PDF?** guard with its empty **If** and **Else** branches. We fill the **If** branch with the filing steps in the **next lab**. The **Else** branch stays empty, so an attachment that is not a PDF does nothing and the loop moves straight on to the next attachment.
+1. Close the panel. The change persists automatically. **Process application** now holds the **For each attachment** loop, and inside that the **Is it a PDF?** guard with its empty **If** and **Else** branches. We fill the **If** branch with the filing steps in the **next lab**. The **Else** branch stays empty, so an attachment that is not a PDF does nothing and the loop moves straight on to the next attachment.
 
    ![Scope containing the attachment loop and PDF guard](./assets/m07-7-4-6-scope-loop-guard.png)
 
@@ -482,7 +468,7 @@ As we go you will see a small ⚡ icon on many fields. That is the **dynamic con
    1. Select ⚡ **Insert dynamic content**, and under **File resume in Dataverse** choose the **Resume** token (its description reads *Unique identifier for entity instances*). A chip appears inside your typed text.
    1. Type `)` after the chip to close the bracket.
 
-   The field reads `/ppa_resumes(` **«Resume chip»** `)`. On the command bar select **Save**.
+   The field reads `/ppa_resumes(` **«Resume chip»** `)`. Close the panel; the mapping persists automatically.
 
    ![The Note linked to the Resume row through Regarding](./assets/m07-7-5-11-note-regarding.png)
 
@@ -586,57 +572,42 @@ We can do the quick check without publishing anything and without sending any em
 
    ![Resume fields in Run node output](./assets/m07-7-6-2-run-node-output.png)
 
-1. Now run the full end-to-end test, which is the only way to exercise the trigger *and* the note attachment together. On the command bar select **Publish** and wait for it to finish.
+1. Now run the full end-to-end test, which is the only way to exercise the trigger *and* the note attachment together. On the command bar select **Publish** and wait for the inline confirmation **Your workflow is published**. The workflow status changes to **Published** and the banner offers **Run now**.
 
-   ![The published workflow ready for the trigger to fire](./assets/m07-7-6-3-workflow-published.png)
+   You do not need to arm this connector trigger separately. Once the workflow is published, a matching email can start it.
 
-1. Select **Run** on the command bar - it is the triangular control immediately to the right of **Save**.
+1. From another mailbox (or send to yourself if you don't have another mailbox to use), prepare an email to the monitored mailbox with `Application` in the subject and one resume **PDF attached** - use one of the sample resumes you downloaded in [Mission 05](../05-intake-matching-applications/index.md).
 
-   ![The Run control ready to arm the workflow](./assets/m07-7-6-4-test-button.png)
+   If you typed the recipient address, press **Enter** or select the suggestion so Outlook resolves it into a recipient chip. **Send** remains disabled while the address is still plain text. Select **Send** after the chip appears.
 
-1. Wait for the banner that reads *Your flow is waiting for the trigger event*. Leave the workflow waiting while you send the email in the next step.
-
-   ![The Run panel waiting for the trigger event](./assets/m07-7-6-5-test-armed.png)
-
-1. From another mailbox (or send to yourself if you don't have another mailbox to use), prepare an email to the monitored mailbox with `Application` in the subject and one resume **PDF attached** - use one of the sample resumes you downloaded in [Mission 05](../05-intake-matching-applications/index.md) - then select **Send** while the workflow is still waiting.
-
-   ![An application email with a resume PDF attached](./assets/m07-7-6-6-application-email-sent.png)
+   ![An application email with a resume PDF attached and ready to send](./assets/m07-7-6-4-application-email-ready.png)
 
 1. Wait for the trigger to poll. A brand-new connector trigger can take a couple of minutes on its first run. When it fires, a run appears in the **Activity** tab.
 
-   ![The Activity tab listing the run the email started](./assets/m07-7-6-7-run-started.png)
-
    > [!IMPORTANT] If the test email does not start a run
    > Wait for the trigger to check the mailbox; do not restart or republish the workflow while waiting.
-   > Send test emails only after the *Your flow is waiting for the trigger event* banner appears.
    >
    > To retest a published change with an existing email, open **Activity**, choose **Select runs**,
    > clear the default selection, select **one** previous run, then select **Resubmit**. This processes
    > the email and attachments again and can create more records.
 
-1. Open the **Activity** tab and select the newest run. Every node shows **Succeeded**. Expand the **Process application** path and confirm **Is it a PDF?**, **File resume in Dataverse** and **Attach the resume as a note** all show **Succeeded**.
+1. Open the **Activity** tab and select the newest run. Every node shows **Succeeded**. Expand the **Process application** path and confirm **Is it a PDF?**, **File resume in Dataverse**, **Attach the resume as a note**, and **Remember this resume** all show **Succeeded**.
 
-   ![Successful PDF filing workflow run](./assets/m07-7-6-8-filing-run-succeeded.png)
+   ![Successful end-to-end PDF filing workflow run](./assets/m07-7-6-6-workflow-run-succeeded.png)
 
-1. Select the **Attach the resume as a note** node inside that run. Inspect its **Inputs** for the attachment's file name, MIME type, **documentbody**, and Resume link, then inspect its **Outputs** for an **annotationid**. Confirm the resulting Note and readable PDF in the steps below. Select **Remember this resume** and confirm it also shows **Succeeded**, because that step appended the Resume number, Note id, and file name to `ProcessedResumes` for the agent steps in the next mission.
+1. Select the **Attach the resume as a note** node inside that run. Inspect its **Inputs** for the attachment's file name, MIME type, **documentbody**, and Resume link, then inspect its **Outputs** for an **annotationid**. These values confirm that Dataverse stored a PDF Note related to the new Resume row.
 
-   ![The note step inputs and outputs inside the run](./assets/m07-7-6-9-note-run-details.png)
+   Select **Remember this resume** and confirm it also shows **Succeeded**, because that step appended the Resume number, Note id, and file name to `ProcessedResumes` for the agent steps in the next mission.
 
 1. Open the **Hiring Hub** app and go to **Resumes**. The list is sorted by **Resume Number** descending, so the row the workflow just filed is at the top.
 
-   ![The Resumes list with the newest row at the top](./assets/m07-7-6-10-hiring-hub-resumes-grid.png)
+   ![The Resumes list with the newest row at the top](./assets/m07-7-6-7-resume-created.png)
 
 1. Open that row. Confirm **Source Email Address** matches the sender and **Resume Title** matches the attachment's file name. **Cover Letter** stores the email body as HTML; the screenshot shows its opening markup. Scroll within the field to inspect the message text and compare it with the email you sent.
 
-   ![The new Resume record created by the workflow](./assets/m07-7-6-11-hiring-hub-resume-record.png)
+   ![The new Resume record created by the workflow](./assets/m07-7-6-8-resume-record.png)
 
-1. Check the record's **Attachments** subgrid: the attached PDF is listed there as a note, named after the file.
-
-   ![Resume PDF listed in the Attachments subgrid](./assets/m07-7-6-12-resume-note-subgrid.png)
-
-1. Open that note, select the linked file name, then open the downloaded PDF. The document viewer should show the same resume that arrived with the email. A run can show **Succeeded** even when a value was mapped to the wrong field, so this last look at the created row, its note, and the readable PDF is what actually proves the mapping.
-
-   ![The stored resume PDF open in the document viewer](./assets/m07-7-6-13-resume-note-record.png)
+   The current Hiring Hub Resume form does not expose a Notes or Attachments subgrid. Use the successful **Attach the resume as a note** run details - especially the file name, `application/pdf` MIME type, Resume relationship, and returned **annotationid** - as the verification for the linked Note. The next mission uses that Note id to retrieve and process the stored PDF.
 
 ## ✅ Mission Complete {#mission-complete}
 

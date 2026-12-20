@@ -7,7 +7,7 @@ next:
   link: "/operative-nextgen/02-instructions-skills-dataverse-mcp"
 hide: false
 preview: true
-short-description: Deploy the hiring data model and create your central orchestrator agent in the new Copilot Studio experience
+short-description: Deploy the hiring data model and create your central orchestrator agent in the Microsoft Copilot harness experience
 difficulty: 2
 codename: OPERATION TALENT SCOUT
 time: 45
@@ -17,7 +17,7 @@ products: [copilot-studio, dataverse]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-10-29
+last-edited-date: 2026-12-17
 ---
 
 # 🚨 Mission 01: Establish the Hiring Hub {#mission-01-establish-the-hiring-hub}
@@ -33,14 +33,14 @@ import evaluationCriteriaUrl from './assets/sample-data/evaluation-criteria.csv?
 
 Welcome, Agent. In this first mission you'll import the shared Dataverse data model and create the **Hiring Agent** that the rest of the course extends.
 
-You'll import a pre-built solution containing the hiring tables and model-driven app, load the sample data, then create the orchestrator in the **new Microsoft Copilot Studio experience**.
+You'll import a pre-built solution containing the hiring tables and model-driven app, load the sample data, then create the orchestrator in the **Microsoft Copilot harness experience**.
 
 The tables, app, and agent remain in place for later missions, where you'll add a connected specialist, focused skills, and autonomous workflows.
 
-> [!IMPORTANT] Work in the current Copilot Studio experience
-> This course uses Copilot Studio at `https://copilotstudio.preview.microsoft.com`. If you see a **New
-> experience** toggle anywhere in the product, keep it **on** throughout - every screen and step in this
-> course assumes it.
+> [!IMPORTANT] Work in the Microsoft Copilot harness experience
+> This course uses Copilot Studio at `https://copilotstudio.microsoft.com`. The production Home page
+> opens under `/environments/<environment-id>/home`, and every screen and step in this course assumes
+> the Microsoft Copilot harness experience.
 
 ## 🔎 Objectives {#objectives}
 
@@ -152,9 +152,15 @@ The rest of the course depends on one environment containing the hiring tables, 
 
 Before the agent can read or write hiring data, its Dataverse tables and the Hiring Hub app need to exist in your environment.
 
-1. Open **[Copilot Studio (new experience)](https://copilotstudio.preview.microsoft.com)**. Confirm the home page shows **Agent** and **Workflow** cards. Some rollout versions also label these **GitHub Copilot**; they use the Microsoft Copilot harness, as explained in the [course naming update](../index.md#harness-naming-update). Expand the left navigation, then check the **environment picker** at the bottom and confirm it names your course environment. If it shows a different one, select the picker and switch before going any further.
+1. Open **[Copilot Studio](https://copilotstudio.microsoft.com)**.
 
-   ![Agent and Workflow cards beside the environment picker](./assets/m01-1-1-1-course-environment-home.png)
+1. Confirm the Home page shows **Agent**, **Workflow**, and **App (preview)** cards, and the left
+   navigation shows **Home**, **Agents**, **Workflows**, and **Apps (Preview)**.
+
+1. Check the **environment picker** at the bottom and confirm it names your course environment. If it
+   shows a different one, select the picker and switch before going any further.
+
+   ![Production Home page and environment picker](./assets/m01-1-1-1-course-environment-home.png)
 
    > [!WARNING] Always check your environment first
    > Get into the habit of checking the picker before you follow any instruction - the rest of the
@@ -162,13 +168,18 @@ Before the agent can read or write hiring data, its Dataverse tables and the Hir
    > missing, or a screen doesn't look like the one in the guide, check the environment picker before
    > anything else.
 
-1. At the bottom of the left navigation, select **More**.
+1. Select **More options** (`...`) next to your account at the bottom of the left navigation.
 
-   ![Copilot Studio home with More highlighted](./assets/m01-1-1-2-solutions-nav.png)
+1. Select **Open classic experience**.
 
-1. Under **Explore**, select **Solutions**. It opens in a new browser tab.
+   > [!NOTE] First time in the classic experience?
+   > A one-time **What's new in Copilot Studio** prompt may appear. Select **Got it** or close the
+   > prompt before you continue.
 
-   ![Explore menu with the Solutions option highlighted](./assets/m01-1-1-3-solutions-open.png)
+1. In classic Copilot Studio, select **Explore Power Platform**.
+
+1. Select **Solutions**. The Solutions list opens in a new browser tab with **Unmanaged**, **Managed**,
+   and **All** tabs.
 
 1. Download the prepared solution (`Operative_3_0_0_0.zip`):
 
@@ -176,21 +187,24 @@ Before the agent can read or write hiring data, its Dataverse tables and the Hir
 
    Keep the solution as a ZIP; upload it directly without extracting it.
 
-   When the download finishes, select **Import solution** on the command bar.
-
-   ![Solutions command bar with Import solution highlighted](./assets/m01-1-1-4-operative-download-ready.png)
+1. When the download finishes, select **Import solution** on the command bar.
 
 1. In **Import a solution**, select **Browse**.
 
    ![Import a solution panel ready to browse](./assets/m01-1-1-5-import-solution-panel.png)
 
-1. Select the downloaded solution, then select **Next**.
+1. Select the downloaded solution.
 
    ![Operative solution selected with Next ready](./assets/m01-1-1-6-browse-solution.png)
 
-1. Check the details, then select **Import**.
+1. Select **Next**.
+
+1. Review the solution details, including the **Operative** name, **Power Platform Advocates**
+   publisher, and version **3.0.0.0**.
 
    ![Operative import details with publisher and version](./assets/m01-1-1-7-import-confirm.png)
+
+1. Select **Import**.
 
    > [!NOTE]
    > On success you'll see a green notification bar: *"Solution 'Operative' imported successfully."*
@@ -296,9 +310,9 @@ Now import the Evaluation Criteria sample data. Follow these steps:
 
 With the data layer in place, we'll create the Hiring Agent that later missions will equip with skills, tools, a connected specialist, and a workflow.
 
-The home-card and agent-list labels may still say **GitHub Copilot** during the rename rollout. These identify the Microsoft Copilot harness; see the [course naming update](../index.md#harness-naming-update).
+The **Agent** card and **Agents** area create and manage agents that use the Microsoft Copilot harness; see the [course naming update](../index.md#harness-naming-update).
 
-1. Go to **[Copilot Studio (new experience)](https://copilotstudio.preview.microsoft.com)**. Expand the left navigation and make sure the bottom-left **environment picker** shows the same environment.
+1. Go to **[Copilot Studio](https://copilotstudio.microsoft.com)**. Confirm you are on the **Home** page, then make sure the bottom-left **environment picker** shows the same environment.
 
    ![Copilot Studio home in course environment](./assets/m01-1-3-1-hiring-agent-home.png)
 
@@ -359,7 +373,8 @@ The home-card and agent-list labels may still say **GitHub Copilot** during the 
 
     ![Hiring Agent recruitment instructions configured](./assets/m01-1-3-4-hiring-agent-instructions.png)
 
-1. Before the first save, open the more options menu, **Settings**, **Agent details**.
+1. Before the first save, open the more options menu and select **Settings**. The **Agent settings**
+   dialog opens on **Agent details**.
 
    ![More options menu with Settings highlighted](./assets/m01-1-3-5-build-02-more-options.png)
 
@@ -378,9 +393,12 @@ The home-card and agent-list labels may still say **GitHub Copilot** during the 
    > the solution to **Operative** places the agent (and everything you add to it) in the same
    > solution as the data, and gives it the `ppa_` schema prefix.
 
-1. Close **Settings**, then select **Save**. The URL changes to include the new agent's id - your **Hiring Agent** now exists in the **Operative** solution.
+1. Select **Done** to close **Agent settings**.
 
-   ![Agent settings with Close and Save highlighted](./assets/m01-1-3-7-hiring-agent-saved.png)
+1. Select **Save**. The URL changes to include the new agent's id - your **Hiring Agent** now exists in
+   the **Operative** solution.
+
+   ![Hiring Agent Build canvas after successful save](./assets/m01-1-3-7-hiring-agent-saved.png)
 
    If **Work IQ** is listed under **Tools**, select its **Remove** icon, then select **Save**.
 

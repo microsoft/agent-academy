@@ -17,7 +17,7 @@ products: [copilot-studio, dataverse]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-10-29
+last-edited-date: 2026-12-17
 ---
 
 # 🚨 Mission 03: Add a Connected Interview Agent {#mission-03-add-a-connected-interview-agent}
@@ -46,7 +46,7 @@ A **connected agent** is a full, independent agent that another agent can call f
 
 An agent becomes connectable when:
 
-- Its **AI & behavior**, **Orchestration**, **Allow other agents to connect** toggle is **on**, and
+- Its **AI + behavior**, **Orchestration**, **Allow other agents to connect** toggle is **on**, and
 - It is **published** in the same environment.
 
 Use a connected agent (rather than one giant agent) when the specialist has its own lifecycle, could be reused across solutions, or is maintained by a different team - all true for an interview-prep assistant.
@@ -116,10 +116,8 @@ The Hiring Agent needs a separate specialist agent for interview preparation.
    ```
 
     The Build canvas shows the agent's **Instructions**. **Tools** may include the default **Work IQ**
-    tool, **Connected agents** is empty, and **Knowledge** contains the default **Search all websites**
-    source. We will remove that web source in Lab 3.2 when we add the Dataverse tool.
-
-    ![Interview Agent instructions and default web knowledge](./assets/m03-3-1-3-interview-agent-build.png)
+    tool, and **Connected agents** is empty. We will verify in Lab 3.2 that public web search has not
+    been added under **Knowledge**.
 
    > [!NOTE] Use the course model
    > Select **Claude Opus 5.5** explicitly, as you did for the Hiring Agent in Mission 01.
@@ -135,7 +133,7 @@ The Hiring Agent needs a separate specialist agent for interview preparation.
 
     ![Interview Agent schema and solution settings](./assets/m03-3-1-4-agent-details.png)
 
-1. Close **Settings**, then select **Save**.
+1. Select **Done** to close **Agent settings**, then select **Save**.
 
     ![The Save control on the Interview Agent command bar](./assets/m03-3-1-5-interview-agent-saved.png)
 
@@ -149,23 +147,27 @@ Before the Hiring Agent can delegate tasks to it, the Interview Agent needs acce
 
     ![Add tool control in the Tools building block](./assets/m03-3-2-1-add-tool-button.png)
 
-1. Select the **Model Context Protocol (MCP)** filter, then choose **Microsoft Dataverse MCP Server**. It's the same tool you gave the Hiring Agent in [Mission 02](../02-instructions-skills-dataverse-mcp/index.md#lab-02-author-the-skill-and-connect-the-data-layer), on a different authentication mode.
+1. Select the **Model Context Protocol (MCP)** filter, then choose **Microsoft Dataverse MCP Server**.
+   It's the same tool you gave the Hiring Agent in
+   [Mission 02](../02-instructions-skills-dataverse-mcp/index.md#lab-02-author-the-skill-and-connect-the-data-layer),
+   but this connected specialist uses **Shared account** authentication.
 
     ![Add a tool catalog filtered to MCP servers](./assets/m03-3-2-2-tool-catalog-mcp.png)
 
-1. Select **Add**. If connection setup appears, select the Dataverse connection created in Mission 02. On the **Build** canvas, select the newly added **Microsoft Dataverse MCP Server** tool to open its settings. In **Edit Microsoft Dataverse MCP Server**, under **Authentication mode**, select **Maker**, then select **Confirm**.
+1. Select **Add**. If connection setup appears, select the Dataverse connection created in Mission 02.
+   On the **Build** canvas, select the newly added **Microsoft Dataverse MCP Server** tool to open its
+   settings. In **Edit tool**, under **Authentication**, select **Shared account**, choose the connection,
+   then select **Done**.
 
-    ![Dataverse MCP server with Maker authentication selected](./assets/m03-3-2-3-dataverse-mcp-added.png)
-
-    > [!NOTE] Why Maker here, when the Hiring Agent uses User
-    > **User** is normally the right default - every caller stays inside their own Dataverse
+    > [!NOTE] Why Shared account here, when the Hiring Agent uses End user account
+    > **End user account** is normally the right default - every caller stays inside their own Dataverse
     > permissions. It works for the Hiring Agent because you talk to that agent *directly*, where its
     > consent card renders with working **Allow** and **Deny** buttons.
     >
     > Currently, a **connected** agent cannot show you that card. The Hiring Agent treats the delegated
     > call as successful, answers without the Interview Agent's data, and may even ask you to select an
-    > **Allow** button that was never shown. **Maker** runs the delegated call on your own connection,
-    > so the specialist does not depend on an end-user consent card during delegation.
+    > **Allow** button that was never shown. **Shared account** runs the delegated call on the selected
+    > shared connection, so the specialist does not depend on an end-user consent card during delegation.
     >
     > Because the call runs on your connection, anyone you share the agent with can request reads
     > allowed by *your* Dataverse permissions. Disabling write operations does not restrict which data
@@ -188,34 +190,38 @@ Before the Hiring Agent can delegate tasks to it, the Interview Agent needs acce
     | Update record (`update_record`) | ❌ |
     | Delete record (`delete_record`) | ❌ |
     | Search (`search`) | ✅ |
+    | Invoke api (`invoke_api`) | ❌ |
+    | List skill versions (`list_skill_versions`) | ❌ |
     | Upsert skill (`upsert_skill`) | ❌ |
     | Create skill resource (`create_skill_resource`) | ❌ |
     | Delete skill (`delete_skill`) | ❌ |
     | Describe (`describe`) | ✅ |
-    | Search data (`search_data`) | ❌ |
     | Init file upload (`init_file_upload`) | ❌ |
     | Commit file upload (`commit_file_upload`) | ❌ |
     | File download (`file_download`) | ❌ |
 
     Disabling the write operations prevents this MCP tool from creating, updating, or deleting records. We will add an explicit read-only instruction in Mission 04.
 
-   ![Dataverse MCP restricted to three read actions](./assets/m03-3-2-4-dataverse-mcp-restricted.png)
+   ![Dataverse MCP configured with Shared account and restricted permissions](./assets/m03-3-2-4-dataverse-mcp-restricted.png)
 
-    Select **Confirm** before leaving the tool dialog.
+    Select **Done** before leaving the tool dialog.
 
-1. Under **Knowledge**, remove **Search all websites** so the Interview Agent answers **only** from the hiring data. Leaving public web search enabled would let the agent answer from the web instead of grounding every answer in your Dataverse records.
-
-    ![Search all websites ready for removal](./assets/m03-3-2-5-web-knowledge-source.png)
+1. Under **Knowledge**, verify that web search has not been added, so the Interview Agent answers only
+   from the hiring data. If selecting **Search all websites** opens the **Add public websites** dialog
+   with an **Add to agent** action, select **Cancel** and leave it unconfigured.
 
 1. Open the more options menu, **Settings**.
 
     ![More options menu with Settings command](./assets/m03-3-2-6-open-settings.png)
 
-1. Select the **AI & behavior** tab and confirm **Orchestration**, **Allow other agents to connect** is **on** - this is what lets the Hiring Agent invoke this agent as a tool.
+1. Select the **AI + behavior** tab and confirm **Orchestration**, **Allow other agents to connect** is
+   **on** - this is what lets the Hiring Agent invoke this agent as a tool.
 
-    ![Allow other agents to connect enabled](./assets/m03-3-2-7-build-43-allow-connect.png)
+    ![Allow other agents to connect enabled](./assets/m03-3-2-7-allow-connect.png)
 
-1. Close **Settings**, then select **Save**, then **Publish** the Interview Agent. In the confirmation dialog, review the listed channels and the last published time, then select **Publish agent**. Wait for **Your agent published successfully**, then select **Close**. The **Monitor** tab is now available.
+1. Select **Done** to close **Agent settings**, then select **Save**, then **Publish** the Interview Agent.
+   In the confirmation dialog, select **Publish**. Wait for **Your agent is published**, then select
+   **Done**. The **Monitor** tab is now available.
 
     ![Publish on the Interview Agent command bar](./assets/m03-3-2-8-interview-agent-published.png)
 
@@ -309,7 +315,7 @@ To check the routing, send the Hiring Agent one request that needs its own data 
 
     Watch the orchestrator **delegate** the interview-prep part to the Interview Agent - you'll see a connected-agent call in the trace. Expand the **Interview Agent** call to see the exact context the Hiring Agent passed across:
 
-   ![Hiring Agent delegation trace for Interview Agent](./assets/m03-3-4-2-build-44-delegation-trace.png)
+   ![Hiring Agent delegation trace for Interview Agent](./assets/m03-3-4-2-delegation-trace.png)
 
 1. Send each of the following questions in a separate turn and watch which ones the orchestrator keeps for itself and which it hands over:
 
@@ -390,13 +396,22 @@ Like the Hiring Agent's baseline in Mission 02, this first set asks the speciali
 
 1. Confirm the saved `Interview Agent baseline` shows four cases and **Data type: Single response**.
 
-    ![Saved Interview Agent baseline with four cases](./assets/m03-3-5-6-manage-user-profile.png)
+    ![Interview Agent baseline with four cases listed](./assets/m03-3-5-5-four-cases-listed.png)
 
-1. Open `Interview Agent baseline`, confirm **Compare meaning**, then check **Connections**. This Maker-authenticated specialist shows **No tools to connect**; no evaluation user selection is required. The evaluation uses the pass score of **70** saved earlier.
+1. Open `Interview Agent baseline` and confirm **Compare meaning** uses the pass score of **70**. Under
+   **Additional configuration**, beside **User profile**, select **Manage**. In **Manage profile and
+   connections**, verify or select your authenticated user account, then select **Save**.
 
-1. Select **Run**. All four cases should come back **Pass**, giving a **100% pass rate**. Each case is judged against the saved **Compare meaning** threshold of **70**:
+   No separate tool connections appear for this Shared account baseline.
 
-    ![Interview Agent evaluation with four passing cases](./assets/m03-3-5-8-eval-live-21-interview-100pass.png)
+    ![Authenticated user selected for the Interview Agent evaluation](./assets/m03-3-5-6-manage-user-profile.png)
+
+1. Select **Run**. Evaluation generation and grading can take several minutes. An initial blank
+   **Running** state does not mean the evaluation failed; wait for each case to receive a result. All
+   four cases should come back **Pass**, giving a **100% pass rate**. Each case is judged against the
+   saved **Compare meaning** threshold of **70**:
+
+    ![Interview Agent evaluation with all four cases passing](./assets/m03-3-5-8-interview-100pass.png)
 
 If a case shows **Fail**, compare the agent's response with the expected answer and the grader's explanation before changing the instructions. Check whether the response breaks a rule, the expected answer is inaccurate, or the language-model grader has judged an acceptable response differently. Generated responses and grading can vary between runs. Correct the identified problem and rerun the complete set until all four cases pass.
 

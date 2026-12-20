@@ -8,15 +8,16 @@ next:
 hide: false
 preview: true
 lastUpdated: false
+last-edited-date: 2026-12-17
 ---
 
-# Operative - New Copilot Studio Experience
+# Operative - Microsoft Copilot Harness Experience
 
 ![Copilot Studio Agent Academy Operative](../images/banner_operative_nextgen.png)
 
 **Welcome, Operative.**
 
-In this course, you'll build a **multi-agent hiring system** using the **new Microsoft Copilot Studio experience**.
+In this course, you'll build a **multi-agent hiring system** using the **Microsoft Copilot harness experience** in Copilot Studio.
 
 You'll start by importing the hiring data model and creating a new **Hiring Agent**, then add resume intake, weighted matching, safety controls, autonomous workflows, and evaluations. The finished system uses **skills**, the **Microsoft Dataverse MCP server**, **connected agents**, and **workflows**.
 
@@ -30,7 +31,7 @@ Everything here runs on the **Microsoft Copilot harness** - the runtime that giv
 ## About this learning path {#about-this-learning-path}
 
 > [!INFO] Coming from the classic Operative course?
-> This edition covers the **Microsoft Copilot harness** at `https://copilotstudio.preview.microsoft.com`. The home page currently shows **Agent** and **Workflow** cards labeled **GitHub Copilot**. It reuses the same hiring scenario as the [classic Agent Academy Operative course](../operative/index.md) on purpose: building the same system twice is the clearest way to see what the new building blocks replace. Watch out for collapsible sections titled *Coming from the classic Operative course?* - they give you insights into the differences between the standard harness and the Microsoft Copilot harness. If you've never used the classic experience, you can skip those sections without missing any required steps.
+> This edition covers the **Microsoft Copilot harness** at `https://copilotstudio.microsoft.com`. The production Home page shows **Agent**, **Workflow**, and **App (preview)** cards, with matching **Agents**, **Workflows**, and **Apps (Preview)** areas in the left navigation. It reuses the same hiring scenario as the [classic Agent Academy Operative course](../operative/index.md) on purpose: building the same system twice is the clearest way to see what the new building blocks replace. Watch out for collapsible sections titled *Coming from the classic Operative course?* - they give you insights into the differences between the standard harness and the Microsoft Copilot harness. If you've never used the classic experience, you can skip those sections without missing any required steps.
 
 <!-- Separate adjacent callouts for Markdownlint. -->
 > [!WARNING] This course consumes Copilot Credits
@@ -50,8 +51,8 @@ By completing this course, you'll be able to:
 
 To complete all missions, you'll need:
 
-- Completion of **[Agent Academy Recruit (new experience)](../recruit-nextgen/index.md)** - this course builds on those foundations
-- Access to the **new Copilot Studio experience** at `https://copilotstudio.preview.microsoft.com`
+- Completion of **[Agent Academy Recruit Nextgen](../recruit-nextgen/index.md)** - this course builds on those foundations
+- Access to **Copilot Studio** at `https://copilotstudio.microsoft.com`
 - A Power Platform environment with **Microsoft Dataverse** and a Copilot Studio license or trial
 - Permission to **create solutions, agents, and workflows**
 - The **Microsoft Dataverse MCP Server** available under *Add tool*, in the **Model Context Protocol (MCP)** category (enabled by default in most tenants)

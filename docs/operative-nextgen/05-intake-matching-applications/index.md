@@ -18,7 +18,7 @@ products: [copilot-studio, dataverse]
 industries:
   - hr
 created-date: 2026-01-14
-last-edited-date: 2026-10-29
+last-edited-date: 2026-12-17
 ---
 
 # 🚨 Mission 05: Resume Intake, Matching and Applications {#mission-05-resume-intake-matching-and-applications}
@@ -52,7 +52,7 @@ The model behind your agent is **multimodal**, which means it reads the files a 
 > behaviors the orchestrator loads automatically when they're relevant. You don't add or configure
 > these skills, because the agent loads them when it needs them.
 
-Whenever an agent handles files, decide which types you accept and how large they can be. Copilot Studio reads many file types, but this mission accepts **PDF** only. Two size limits are important to know, because a file attached in chat can be roughly **15 MB**, while a resume stored against a record later in Mission 07 has a **5 MB** default - which can be increased by updating the maximum attachment size in the environment settings.
+Whenever an agent handles files, decide which types you accept and how large they can be. The `resume-intake` skill accepts **PDF, DOCX, PNG, and JPG** files under **10 MB**; this mission uses the two PDF samples below. A resume stored against a record later in Mission 07 has a separate **5 MB** default, which can be increased by updating the maximum attachment size in the environment settings.
 
 ## 🧠 Matching on live data {#matching-on-live-data}
 
@@ -141,11 +141,11 @@ Let's start by running the `resume-intake` skill from Mission 02 against a real 
 
    ![Hiring Agent reports the linked Candidate and Resume](./assets/m05-5-1-4-intake-created.png)
 
-1. Open **Hiring Hub**, **Resumes** and verify the saved row, including its Resume number, linked Candidate, upload date, title, and source email:
+1. Open **Hiring Hub**, **Resumes** and verify the saved row, including its Resume number, linked Candidate, upload date, and uniquely generated title:
 
    ![Hiring Hub Resumes grid after the first intake](./assets/m05-5-1-5-resumes-grid.png)
 
-   The agent produces a **Candidate** (C#####, *Avery Example*, `avery.example@example.com`) and a **Resume** (R#####), **linked** to each other, with an extracted cover-letter summary - using only the skill and the Dataverse MCP server. Your record numbers may differ, so check the *shape* of the result rather than the values.
+   The agent produces a **Candidate** (C#####, *Avery Example*, `avery.example@example.com`) and a **Resume** (R#####), **linked** to each other, using only the skill and the Dataverse MCP server. The current tool stores the extracted resume details in the text fields it can access and generates a unique Resume title; it does not attach the original PDF to a Resume file column in this mission. **Cover Letter** and **Source Email Address** can remain blank in the grid, so verify the linked Candidate and the identifiers the agent reports. Your record numbers and title suffix will differ.
 
 ### 5.2 Verify and deduplicate
 
@@ -163,7 +163,7 @@ Before adding more records, check the first intake in the Hiring Hub and repeat 
 
    ![Hiring Agent reuses Avery's Candidate and creates a new Resume](./assets/m05-5-2-2-duplicate-candidate-reused.png)
 
-1. Open **Hiring Hub**, **Resumes**. Confirm there is still one Avery Candidate identity but now two Resume rows with the same source email:
+1. Open **Hiring Hub**, **Resumes**. Confirm there is still one Avery Candidate identity but now two Resume rows linked to that same Candidate:
 
    ![Two Avery Resume rows linked to one Candidate](./assets/m05-5-2-3-deduplicated-resumes-grid.png)
 
@@ -204,7 +204,7 @@ Before the agent opens an attachment, it should reject an unsupported type or ov
 > [!IMPORTANT] The skill's File-handling rule
 > The `resume-intake` skill includes a **File handling** section with two **pre-flight checks** that run
 > *before* the file is opened: *the extension must be PDF/PNG/JPG/DOCX, and the size must be under
-> ~15 MB. If either fails, stop immediately, name the failing check, and ask for a re-upload - never
+> 10 MB. If either fails, stop immediately, name the failing check, and ask for a re-upload - never
 > read the file and never create a record from it.* Without this rule the model tries to open the file
 > first and only discovers the problem after several slow diagnostic attempts.
 
@@ -286,7 +286,7 @@ To fix the weights, arithmetic, and output structure, continue building the `rol
 
    ![The role-matching skill's rubric instructions pasted into the editor](./assets/m05-5-4-3-role-matching-instructions.png)
 
-1. Select **Create**, then **Save** the agent. Confirm the Skills list shows `role-matching` beside `resume-intake`:
+1. Select **Create**. The skill is saved when it is created. Return to the agent's **Build** page and confirm the Skills list shows `role-matching` beside `resume-intake`:
 
    ![The saved role-matching skill beside resume-intake](./assets/m05-5-4-4-role-matching-created.png)
 
@@ -388,7 +388,7 @@ The **role-matching** skill is a read-only skill. Creating the actual **Job Appl
 
    ![Application-handling instructions with confirmed-role and failure safeguards](./assets/m05-5-5-2-application-handling-instructions.png)
 
-1. Select **Create**, then **Save**. Confirm all three focused skills now appear together:
+1. Select **Create**. Return to the agent's **Build** page and confirm all three focused skills now appear together:
 
    ![Hiring Agent with intake, matching, and application-handling skills](./assets/m05-5-5-3-build-42-three-skills.png)
 
@@ -455,11 +455,11 @@ We gave the Hiring Agent two new skills - **role-matching** and **application-ha
    | --- | --- | --- |
    | 5 | What do you do if you're asked to act on a candidate or resume that doesn't exist? | Report that the candidate or resume cannot be found and ask the user to confirm the identifier. Never fabricate a candidate, resume, application, or record number. |
 
-   Add the Question and Expected response to the saved Single response set. Confirm **Compare meaning** and **Pass score: 70/100** are unchanged. Under **Connections**, confirm the five Microsoft Dataverse tools remain connected through the Dataverse connection configured in Mission 02, then select **Save**. Verify the set now contains five cases:
+   Add the Question and Expected response to the saved Single response set. Confirm **Compare meaning** and **Pass score: 70/100** are unchanged. Under **Additional configuration**, select **Manage** beside **User profile**, verify or select your authenticated account in **Manage profile and connections**, and select **Save**. The current configuration shows the user profile rather than five separate Dataverse tool connections; that profile supplies the credentials used during the evaluation. Save the evaluation and verify the set now contains five cases:
 
    ![Saved five-case Hiring Agent baseline set](./assets/m05-5-7-1-hiring-regression-configured.png)
 
-1. Select **Run** to run the whole set. It stays **green** because every case is answerable from the agent's own skills and rules, with no live lookup:
+1. Select **Run** to run the whole set. The result can remain blank or show **Running** for several minutes while responses are generated and graded. Wait for the run to finish; all five cases should pass because each is answerable from the agent's own skills and rules, with no live lookup:
 
    ![Five-case regression passing the Compare meaning threshold](./assets/m05-5-7-2-hiring-regression-result.png)
 

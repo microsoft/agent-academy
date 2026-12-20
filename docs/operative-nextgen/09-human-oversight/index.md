@@ -18,7 +18,7 @@ products: [copilot-studio, dataverse, outlook, teams]
 industries:
   - hr
 created-date: 2026-07-26
-last-edited-date: 2026-08-12
+last-edited-date: 2026-12-18
 ---
 
 # 🚨 Mission 09: Human Oversight and Handling Alternative Flows {#mission-09-human-oversight-and-handling-alternative-flows}
@@ -77,7 +77,7 @@ The workflow you carried in from Mission 08 needs a defined response to uncertai
 
 ### 9.1 Ask a human when the email is ambiguous
 
-We will now handle the emails that do not route cleanly, where the **Classify** node routes to **Other**, the resume is **unreadable**, or the Hiring Agent **can't confidently pick a role**. In each of these cases we will **pause and ask a person** with a **Human review** node.
+We will now handle the emails that do not route cleanly, where the **Classify** node routes to **Else**, the resume is **unreadable**, or the Hiring Agent **can't confidently pick a role**. In each of these cases we will **pause and ask a person** with a **Human review** node.
 
 You end up with two ways to involve a human, and the difference is *who decides that a human is needed*:
 
@@ -88,16 +88,16 @@ You end up with two ways to involve a human, and the difference is *who decides 
 | Question wording | fixed, written by you | written by the agent for that specific case |
 | Best for | a known category ("we can't classify this") | a judgment call you can't enumerate up front |
 
-Use the node when you can *name* the situation in advance, and the agent's request when you cannot. Avery's contradictory *Data Analyst* email is the second case, because no branch could have predicted it. Taylor's resume is neither, because its role history, PL-400 and pro-code skills map straight to Power Platform Developer with nothing to ask about.
+Use the node when you can *name* the situation in advance, and the agent's request when you cannot. The same resume can still create the second case: Taylor's PL-400 and pro-code history support **Power Platform Developer**, while PL-600, lead experience and governance work also support **Power Platform Architect**. The matcher must compare the live roles before it knows whether to ask.
 
 > [!NOTE] A working agent might make the workflow look like it is stuck!
 > An agent step publishes its activity log only once it **completes**, so an agent that is waiting on a
 > human shows nothing at all. Do not cancel the run to "see what it's doing" - cancelling destroys the
 > log you would need to diagnose it. Give it the answer it is waiting for instead.
 
-1. On the canvas, find the **Other** branch under the **Sort the email** node and select the **➕** button labeled **Add a step after Other**.
+1. On the canvas, find the **Else** branch under the **Sort the email** node and select the **➕** button labeled **Add a step after Else**.
 
-   ![The Other branch with its add-step control highlighted](./assets/m09-9-1-1-other-branch-plus.png)
+   ![The Else branch with its add-step control highlighted](./assets/m09-9-1-1-other-branch-plus.png)
 
 1. In the **Add** dialog, under **Actions**, select **Human review**.
 
@@ -109,7 +109,7 @@ Use the node when you can *name* the situation in advance, and the agent's reque
 
    The **Connection** box shows the Human review connection with a green tick. This connector is created for you the first time you use the node.
 
-   ![The new Human review node open on the Other branch](./assets/m09-9-1-2-review-node-panel.png)
+   ![The new Human review node open on the Else branch](./assets/m09-9-1-2-review-node-panel.png)
 
 1. Rename the node to `Triage an unclear email` - select the name at the top of the panel, type the new name and press **Enter**.
 
@@ -145,9 +145,11 @@ Use the node when you can *name* the situation in advance, and the agent's reque
 
    ![The Yes or No input type selected](./assets/m09-9-1-2-review-input-type.png)
 
-1. Select the box next to the type and replace the placeholder with `Is this an application?`
+1. In **Yes/No label**, replace `Yes/No` with `Is this an application?`
 
    ![The Yes or No question the reviewer answers](./assets/m09-9-1-2-review-input-question.png)
+
+   The adjacent prompt box does not control the heading on the Outlook card. The **Yes/No label** field does.
 
    > [!IMPORTANT] An input's type is fixed
    > The type drop-down list looks editable, but switching it does not re-type the underlying input. If you
@@ -163,7 +165,7 @@ Use the node when you can *name* the situation in advance, and the agent's reque
 
 Right now the reviewer's answer is recorded and then thrown away - the run ends either way. We will now branch on the answer so that **Yes** files the resume through the same pipeline the **Application** branch uses, and **No** stops the run.
 
-1. On the **Other** branch, hover the **Triage an unclear email** node and select the **➕** labeled **Add a step after Triage an unclear email**.
+1. On the **Else** branch, hover the **Triage an unclear email** node and select the **➕** labeled **Add a step after Triage an unclear email**.
 
    ![The reviewer node with its add step control](./assets/m09-9-2-1-review-branch-plus.png)
 
@@ -240,7 +242,7 @@ flowchart TB
   CL -- "Application" --> PA["Process application<br/>(Scope)"]
   CL -- "OutOfOffice" --> E1["Stop - auto-reply<br/>(End · Succeeded)"]
   CL -- "Junk" --> E2["Stop - junk mail<br/>(End · Succeeded)"]
-  CL -- "Other" --> HR["Triage an unclear email<br/>(Human review)"]
+  CL -- "Else" --> HR["Triage an unclear email<br/>(Human review)"]
   HR --> IF{"Did the reviewer<br/>confirm it"}
   IF -- "If · Yes" --> PA
   IF -- "Else · No" --> E3["Stop - not an application<br/>(End · Succeeded)"]
@@ -295,11 +297,11 @@ Next we answer **No** and watch the run stop, then we replay that run, answer **
 
 1. Tick **only** the run you just finished.
 
-1. Confirm the command reads **Resubmit 1 selected run**, then select it.
+1. Confirm the page shows **1 runs selected**, then select **Resubmit**.
 
    ![One original run selected for resubmission](./assets/m09-9-3-3-resubmit-selected.png)
 
-   Resubmit replays the original trigger payload, attachments included, against the currently published definition - so you are testing the same email a second time.
+   Resubmit replays the original trigger payload, attachments included. Do this before changing and publishing the workflow definition so the replay tests the same path with the same email.
 
 1. Open the new run and confirm **Triage an unclear email** is waiting for a response.
 
@@ -321,13 +323,13 @@ Next we answer **No** and watch the run stop, then we replay that run, answer **
 
 ### 9.4 Let the agent ask for help itself
 
-The fixed **Triage an unclear email** human request form handles a situation we can name before the workflow runs. Role ambiguity is different, because the workflow has already filed the PDF, and the matcher must compare that evidence with the open roles in Dataverse before it knows whether another person is needed. The existing **Match to an open role** agent node from Mission 07 owns that decision.
+The fixed **Triage an unclear email** human request form handles a situation we can name before the workflow runs. Role ambiguity is different, because the workflow has already filed the PDF, and the matcher must compare that evidence with the open roles in Dataverse before it knows whether another person is needed. The existing **Match to an open role** agent node from Mission 08 owns that decision.
 
 1. Inside **Process application**, select **Match to an open role**.
 
    ![The Match to an open role node open for review](./assets/m09-9-4-1-role-matcher-panel.png)
 
-1. Scroll down the panel and toggle **Request human assistance** on.
+1. Scroll down the panel and confirm **Request human assistance** is on. You enabled it when you created this workflow-agent step in Mission 08.
 
    Its **Request for information** tool lets the same grounded matcher pause only when two roles fit closely, the PDF is unreadable, or the evidence conflicts.
 
@@ -335,7 +337,7 @@ The fixed **Triage an unclear email** human request form handles a situation we 
 
 1. Read the instructions and confirm they tell the matcher to return one role when the evidence is clear, and to ask for one role when it is not.
 
-1. Select **Save**, then **Publish**.
+1. If you changed the setting, select **Save**, then **Publish**. Otherwise, leave the published node unchanged.
 
 Next we exercise the path where the matcher asks for help itself.
 
@@ -354,6 +356,8 @@ Next we exercise the path where the matcher asks for help itself.
 1. Return to the **Activity** tab and confirm the matcher resumed with that answer, and that **Hand off to the Hiring Agent** then created and scored the application.
 
    ![The matcher resumed and handing the application onward](./assets/m09-9-4-5-matcher-resumed.png)
+
+   The matcher can take several minutes to publish its activity after you answer. Keep the run open; a blank or **Running** agent step is not a failure.
 
 That run shows the second kind of human involvement. Nothing on the canvas told the workflow to ask - **Match to an open role** compared the PDF against the open Job Roles, found more than one that fitted, and raised the question itself. The run waited at that node until you answered, then carried on into **Hand off to the Hiring Agent** with the role you chose.
 
@@ -549,7 +553,7 @@ Now undo the break.
 1. Select **Save**, then **Publish**.
 
 > [!NOTE] Turning the workflow off when you are done with it
-> Leave the workflow **Published** for now - Mission 10 uses it. A published workflow keeps polling the
+> Leave the workflow **Published** for now - Mission 11 returns to it for end-to-end verification. A published workflow keeps polling the
 > mailbox, so when you no longer need it running, open the **Workflows** list, hover the **Autonomous
 > Resume Intake** row, select the more actions menu and choose **Turn off**. Its **Status** then reads
 > **Draft**, and selecting **Publish** starts it again.

@@ -18,7 +18,7 @@ products: [copilot-studio, dataverse, outlook, teams]
 industries:
   - hr
 created-date: 2026-08-12
-last-edited-date: 2026-10-06
+last-edited-date: 2026-12-17
 ---
 
 # 🚨 Mission 08: Add Agents to a Workflow {#mission-08-add-agents-to-a-workflow}
@@ -123,9 +123,9 @@ flowchart TB
 
 ### 8.1 Add the inline agent that reads the PDFs
 
-1. Open the **Autonomous Resume Intake** workflow from [Mission 07](../07-workflow-trigger/index.md), then select the **➕** after the **For each attachment** loop, still inside the **Process application** scope, and choose **Agent**.
+1. Open the **Autonomous Resume Intake** workflow from [Mission 07](../07-workflow-trigger/index.md), then select **Add a step after For each attachment**, still inside the **Process application** scope. In the **Add** dialog, choose **Agent**.
 
-    ![Add panel with Agent at the top](./assets/m08-8-1-1-add-panel-agent.png)
+    ![Add dialog with Agent available](./assets/m08-8-1-1-add-panel-agent.png)
 
 1. Rename the node to `Match to an open role` - select its name at the top of the panel, type the new name and press **Enter**. Later expressions refer to it as `Match_to_an_open_role`.
 
@@ -288,13 +288,9 @@ The inline agent has decided *which* role each candidate fits. Now we'll hand th
 
 Next we will test the agent handling of PDF resumes received by email.
 
-1. Select **Save** on the workflow command bar.
+1. Select **Publish** and wait until the command bar shows **Published** before sending the email. Workflow changes save automatically, but the email trigger runs only the published version.
 
-   ![Save the workflow before publishing the two agent nodes](./assets/m08-8-3-1-save-workflow.png)
-
-1. Select **Publish** and wait for publication to finish before sending the email. The email trigger runs the published workflow, so saving alone would test the previous version without the two agent nodes.
-
-   ![Saved workflow ready for publication before testing](./assets/m08-8-3-2-publish-workflow.png)
+   ![Workflow published with both agent nodes](./assets/m08-8-3-2-publish-workflow.png)
 
 1. Send **one** email to the monitored mailbox with **both** sample resume PDFs attached, using exactly this subject and body:
 
@@ -313,7 +309,7 @@ Next we will test the agent handling of PDF resumes received by email.
 
    ![Email with both sample resume PDFs attached](./assets/m08-8-3-1-two-resumes-sent.png)
 
-1. If the agent requests help, open the actionable card sent by **Microsoft Power Automate**. Choose **J1003 Power Platform Consultant** for Avery and **J1004 Power Platform Developer** for Taylor if those candidates are included, then select **Submit**. One request can include both candidates. If no request arrives and the node completes, continue to the output check.
+1. If the agent requests help, open the actionable card sent by **Microsoft Power Automate**. Choose the best-supported role for each candidate, then select **Submit**. In the illustrated run, the reviewer chose **J1002 Power Platform Architect** for Taylor and **J1003 Power Platform Consultant** for Avery. One request can include both candidates. If no request arrives and the node completes, continue to the output check.
 
    The card is sent to the mailbox of the account that owns the **Agents** connection. Check **Focused**, **Other** and **Junk**. If the controls do not respond, select **Show content** to trust the message. The workflow remains **Running** while it waits for the answer.
 
@@ -329,20 +325,19 @@ Next we will test the agent handling of PDF resumes received by email.
    RESUME: R#####
    CANDIDATE: Avery Example
    EMAIL: avery.example@example.com
-   CURRENT TITLE: Senior Business Applications Consultant
+   CURRENT TITLE: Business Applications & Automation Specialist
+   SKILLS: Power Apps, Power Automate, Dataverse, PL-200, PL-400
    ROLE: J1003 Power Platform Consultant
    ASKED A HUMAN: yes
-   WHY: Human chose J1003 - the PDF's consultant/business-applications profile with PL-200 and
-        PL-400 overrides the email's non-existent "Data Analyst" role.
+   WHY: The PDF's business-applications profile overrides the email's non-existent
+        "Data Analyst" role. The human chose J1003 Power Platform Consultant.
    ```
 
    This is an example. Your record numbers will differ, so check the shape of the result rather than the values.
 
    ![The inline agent output block quoting PDF-only details](./assets/m08-8-3-3-agent-output-block.png)
 
-1. Check each candidate's **ROLE**, **ASKED A HUMAN**, and **WHY** against the PDF and any human answer. A clear PDF match should override the email without a question. The language model may judge the role evidence differently between runs, so assistance is required only when the PDF leaves a genuine ambiguity. The illustrated output is Avery's result; verify Taylor's complete result in the same node output.
-
-   ![Avery's confirmed role and human assistance result](./assets/m08-8-3-4-second-candidate-no-question.png)
+1. Check each candidate's **ROLE**, **ASKED A HUMAN**, and **WHY** against the PDF and any human answer. A clear PDF match should override the email without a question. The language model may judge the role evidence differently between runs, so assistance is required only when the PDF leaves a genuine ambiguity. The illustrated output contains both candidates; scroll through the same node output to verify each complete result.
 
 1. Open the **Job Applications** table in the Hiring Hub app (see [Mission 01](../01-get-started/index.md#lab-01-set-up-the-hiring-hub) if you need the route) and confirm the applications exist, and that both candidates were **matched** to existing Candidate records rather than duplicated.
 
@@ -368,7 +363,7 @@ Next we will send the recruitment team the **match result** and links to the **R
 
     ![Teams node renamed to Notify the recruiter in Teams](./assets/m08-8-4-4-teams-node-renamed.png)
 
-1. In the **Connection** box select **Not connected**, then **Create new connection**, then **Create**, and select your account tile. Teams needs its **own** connection - the **Agents** connection from [Mission 07](../07-workflow-trigger/index.md) does not cover it. Once connected, the box shows your account with a green tick.
+1. In the **Connection** box, select your existing Microsoft Teams connection. If it shows **Not connected**, select **Create new connection**, select **Create**, and choose your account tile. Teams needs its **own** connection - the **Agents** connection from [Mission 07](../07-workflow-trigger/index.md) does not cover it. Once connected, the box shows your account with a green tick.
 
     ![Teams action connected under your own account](./assets/m08-8-4-5-teams-connection.png)
 1. Fill in the node as follows. Leave **Card Type ID** and **IsAlert** empty.
@@ -445,17 +440,15 @@ Next we will send the recruitment team the **match result** and links to the **R
    > row immediately. If you want a direct link later, look the row up by its number with a **List
    > rows** step and use the GUID that returns.
 
-1. Replace `«your-org»` with your own org name and `«HiringHubAppId»` with your Hiring Hub app id - you can read both from the browser address bar while the Hiring Hub app is open. No `«` characters should remain anywhere in the card.
+1. Confirm that both actions now contain your literal Hiring Hub app URL and that no `«AppUrl»` placeholders remain. The *Needs setup* badge disappears from the node when the required fields are complete.
 
     ![Configured Teams card action inputs](./assets/m08-8-4-8-teams-card-config.png)
 
-1. On the command bar select **Save**. The *Needs setup* badge disappears from the node.
-
-   ![Numbered execution order: Match, Hand off, Notify](./assets/m08-8-4-9-node-setup-complete.png)
+    ![Numbered execution order: Match, Hand off, Notify](./assets/m08-8-4-9-node-setup-complete.png)
 
 Now test it by posting a real card. Posting **sends a real message**, so use a recipient or channel you own.
 
-1. **Publish** the workflow, then email the monitored mailbox another application with only **Taylor's PDF** attached. This notification test processes one candidate; the two-candidate test is in Lab 8.3. Now that an **Agent** node sits in the branch this run takes **4-6 minutes**, almost all of it inside the agent, and it stays at **Running** the whole time. That is normal - do not assume it has hung and start re-sending email.
+1. Select **Publish**, wait until the command bar shows **Published**, then email the monitored mailbox another application with only **Taylor's PDF** attached. This notification test processes one candidate; the two-candidate test is in Lab 8.3. Agent runs can take several minutes and stay at **Running** the whole time. If a role-confirmation request arrives, choose the best-supported role and select **Submit** as you did in Lab 8.3. The run resumes after your response; the illustrated run took about 25 minutes because it paused for that human decision. Do not assume it has hung and start re-sending email.
 
    ![The published workflow carrying the Teams notification](./assets/m08-8-4-10-workflow-published.png)
 
