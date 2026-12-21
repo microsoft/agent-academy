@@ -203,7 +203,7 @@ On the Microsoft Copilot harness, workflows are added to your agent as a **tool*
    > [!NOTE]
    > You'll add a **Respond to the agent** node after configuring the workflow actions. This node acts as the return statement of an agent workflow: it sends workflow outputs back to the calling agent so the agent can continue the conversation or make decisions based on the result.
 
-1. Next, add three `text` inputs to the workflow trigger:
+1. Next, add one **Number** input and two **Text** inputs to the workflow trigger:
 
    - `sharepointItemId` - stores the SharePoint item ID mapped from the device the user selected and confirmed during the device request procedure.
 
@@ -211,9 +211,9 @@ On the Microsoft Copilot harness, workflows are added to your agent as a **tool*
 
    - `requestorName` - stores the authenticated user's name, retrieved according to the device request procedure skill.
 
-   Start with `sharepointItemId`.
+   Start with `sharepointItemId`. Select **Add an input**. Select **Number**.
 
-   For the first input, clear the current input name and replace with the following text.
+   Replace the default input name with the following text.
 
    ```text
    sharepointItemId
@@ -251,7 +251,7 @@ On the Microsoft Copilot harness, workflows are added to your agent as a **tool*
 
    These inputs will be used as dynamic content in the workflow's action nodes and referenced in the `SKILL.md` file later in this lab.
 
-   ![Configure text inputs on workflow trigger](./assets/07-configure-text-inputs-on-workflow-trigger.png)
+   ![Configure number and text inputs on the workflow trigger](./assets/07-configure-text-inputs-on-workflow-trigger.png)
 
 1. Next, add a step to the workflow. Select the **+** icon.
 
